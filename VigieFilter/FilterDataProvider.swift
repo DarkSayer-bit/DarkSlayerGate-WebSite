@@ -122,7 +122,7 @@ final class FilterDataProvider: NEFilterDataProvider {
 
     // MARK: Statistiques
 
-    override func handleReport(_ report: NEFilterReport) {
+    override func handle(_ report: NEFilterReport) {
         guard let flow = report.flow else { return }
         let kind: FlowEventKind
         switch report.event {
