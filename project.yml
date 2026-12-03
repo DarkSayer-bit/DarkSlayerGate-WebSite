@@ -1,0 +1,89 @@
+name: Vigie
+
+options:
+  bundleIdPrefix: com.vigie
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: fr
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    # Signature locale (ad-hoc) : pas besoin de compte Apple Developer payant.
+    # Le script scripts/build.sh peut re-signer avec un certificat « Apple Development »
+    # d'un Apple ID gratuit si tu préfères.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    PROVISIONING_PROFILE_SPECIFIER: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    GENERATE_INFOPLIST_FILE: NO
+    # Identifiants partagés par l'app et l'extension.
+    # Le service Mach doit commencer par le groupe d'apps.
+    VIGIE_APP_GROUP: "VIGIEDEV00.com.vigie"
+    VIGIE_MACH_SERVICE: "VIGIEDEV00.com.vigie.filter.xpc"
+    VIGIE_APP_BUNDLE_ID: com.vigie.app
+    VIGIE_FILTER_BUNDLE_ID: com.vigie.app.filter
+
+targets:
+  Vigie:
+    type: application
+    platform: macOS
+    sources:
+      - path: Vigie
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: Vigie
+        PRODUCT_BUNDLE_IDENTIFIER: $(VIGIE_APP_BUNDLE_ID)
+        INFOPLIST_FILE: Vigie/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Vigie/Vigie.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+    dependencies:
+      - target: VigieFilter
+        embed: true
+        codeSign: true
+        copy:
+          destination: productsDirectory
+          subpath: $(SYSTEM_EXTENSIONS_FOLDER_PATH)
+      - sdk: NetworkExtension.framework
+      - sdk: SystemExtensions.framework
+
+  VigieFilter:
+    type: system-extension
+    platform: macOS
+    sources:
+      - path: VigieFilter
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        # Le paquet d'une extension système doit porter son identifiant de bundle.
+        PRODUCT_NAME: $(VIGIE_FILTER_BUNDLE_ID)
+        PRODUCT_MODULE_NAME: VigieFilter
+        PRODUCT_BUNDLE_IDENTIFIER: $(VIGIE_FILTER_BUNDLE_ID)
+        INFOPLIST_FILE: VigieFilter/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VigieFilter/VigieFilter.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: NetworkExtension.framework
+
+schemes:
+  Vigie:
+    build:
+      targets:
+        Vigie: all
+        VigieFilter: all
+    run:
+      config: Debug
+    archive:
+      config: Release
