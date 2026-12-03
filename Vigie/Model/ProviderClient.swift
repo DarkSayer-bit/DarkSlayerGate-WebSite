@@ -64,8 +64,8 @@ final class ProviderClient: NSObject {
     }
 
     private func handleDisconnect() {
-        DispatchQueue.main.async {
-            guard self.connection != nil else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.connection != nil else { return }
             self.connection?.invalidationHandler = nil
             self.connection?.interruptionHandler = nil
             self.connection?.invalidate()
