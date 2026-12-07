@@ -50,6 +50,11 @@ img {
   border-bottom: 1px solid #5a3a10;
 }
 
+.draft a {
+  color: #ffb066;
+  font-weight: 700;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
@@ -308,6 +313,11 @@ td {
 .pill.orange {
   color: var(--accent);
   background: rgba(255, 138, 31, 0.12);
+}
+
+.pill.blue {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
 }
 
 footer {

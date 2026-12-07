@@ -11,7 +11,7 @@ Page de présentation de **DarkSlayer Gate**, le pare-feu réseau visuel pour ma
 - `public/app.js` : menu mobile et agrandissement des captures.
 - `public/img/` : logo, icônes (favicon, apple-touch-icon, image de partage) et `captures/` (captures de l'app).
 
-- `docs-draft/` : documentation utilisateur détaillée avec captures, **non publiée** (hors de `public/`, donc jamais servie par le Worker). À ouvrir localement : `docs-draft/index.html`.
+- `docs-draft/` : documentation utilisateur détaillée avec captures, **non publiée** (hors de `public/`, donc jamais servie par le Worker). À ouvrir localement : `docs-draft/index.html` (anglais) et `docs-draft/fr/index.html` (français).
 
 Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub Pages, n'importe quel hébergeur).
 
