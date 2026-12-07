@@ -450,115 +450,181 @@
           <p>
             Les assistants et agents d’IA peuvent lire vos fichiers, lancer des commandes et
             appeler des services en ligne. La page <strong>Sécurité IA</strong> montre quelles apps
-            parlent à des services d’IA, quels agents tournent sur votre Mac, et permet de les
-            restreindre. Le relevé est refait toutes les 30 secondes ; <strong>Actualiser</strong>
-            le lance aussitôt. Tant que l’historique se charge après le lancement, la page affiche
-            <em>Analyse en cours…</em>.
+            parlent à des services d’IA, quels agents tournent sur votre Mac et quels outils on
+            leur a donnés, et permet de les restreindre. Le relevé est refait toutes les 30
+            secondes ; <strong>Actualiser</strong> le lance aussitôt. Tant que l’historique se
+            charge après le lancement, la page affiche <em>Analyse en cours…</em>
+          </p>
+
+          <h3>Résumé et note</h3>
+          <p>
+            En haut, un <strong>résumé</strong> donne une <strong>note de sécurité IA</strong> sur
+            100 : <span class="pill green">85 et plus</span> tout va bien,
+            <span class="pill yellow">60 à 84</span> à surveiller,
+            <span class="pill red">moins de 60</span> à traiter. Chaque point à traiter (clé d’API
+            en clair, serveur de modèles ouvert au réseau, IA cachée, serveur MCP à risque, nouveau
+            ou non déclaré, agent au-delà de son budget) retire des points et ouvre le bon onglet
+            d’un clic. Quand il n’y a rien à traiter, le résumé le dit.
           </p>
           <figure>
-            <img src="../img/ai-security-fr.jpg" width="804" height="730" loading="lazy" alt="Page Sécurité IA listant les services d’IA contactés et les agents et assistants d’IA." />
+            <img src="../img/ai-summary-fr.jpg" width="1356" height="363" loading="lazy" alt="Page Sécurité IA : résumé avec une note de 73 sur 100, deux points à traiter, onglets et liste des services." />
+            <figcaption>Résumé, note et onglet Services (données de test).</figcaption>
           </figure>
-
-          <h3>Services d’IA contactés (7 derniers jours)</h3>
           <p>
-            Une ligne par app et service d’IA (Anthropic, OpenAI, Google, Mistral, GitHub Copilot,
-            Hugging Face, xAI…), avec les connexions, les données envoyées et reçues, et un badge :
+            La page se divise ensuite en cinq onglets : <strong>Services</strong>,
+            <strong>Agents</strong>, <strong>MCP</strong>, <strong>Clés</strong> et
+            <strong>Alertes</strong>. Un clic sur une ligne, dans n’importe quel onglet, ouvre à
+            droite un panneau <strong>Détails et actions</strong>.
+          </p>
+
+          <h3>IA en pause</h3>
+          <p>
+            <strong>Mettre l’IA en pause</strong> bloque tous les services d’IA en ligne du
+            catalogue, pour toutes les apps, navigateurs compris : 15 minutes, 1 heure, 4 heures
+            ou jusqu’à ce que vous cliquiez sur <strong>Reprendre l’IA</strong>. Les connexions
+            bloquées portent la raison « IA en pause ».
+          </p>
+
+          <h3>Services</h3>
+          <p>
+            Les services d’IA contactés ces 7 derniers jours, une ligne par app et service. Le
+            catalogue couvre les grands fournisseurs (Anthropic, OpenAI, Google, Mistral, GitHub
+            Copilot, Microsoft Copilot, Hugging Face, xAI, Meta AI, Perplexity…), les outils de
+            code (Tabnine, Sourcegraph, JetBrains AI, Amazon Q, Kiro, Augment, Devin…), les services
+            d’image, de vidéo et de voix (Midjourney, Runway, Suno, Deepgram…) et les plateformes
+            d’inférence (Cerebras, DeepInfra, NVIDIA NIM, fal…). Chaque ligne porte un badge :
           </p>
           <ul>
             <li><span class="pill orange">Agent ou assistant</span> une app faite pour travailler avec l’IA (Claude, ChatGPT, Cursor…).</li>
             <li><span class="pill blue">Navigateur</span> IA utilisée depuis une page web.</li>
             <li>
               <span class="pill yellow">IA cachée</span> une app qui n’est ni un assistant ni un
-              navigateur mais parle quand même à un service d’IA. Ce n’est pas forcément grave,
-              mais c’est bon à savoir : le bandeau en haut compte ces apps.
+              navigateur mais parle quand même à un service d’IA. Pas forcément grave, mais bon à
+              savoir.
             </li>
           </ul>
           <p>
             Les adresses d’Anthropic sont reconnues même quand une app s’y connecte par adresse IP,
-            sans nom de domaine. Le bouton <strong>⊖</strong> en bout de ligne bloque ce service
-            pour cette app ; le menu de la ligne ouvre aussi l’historique de l’app.
+            sans nom de domaine. Depuis une ligne, vous pouvez bloquer ce service pour cette app,
+            ou pour toutes les apps.
           </p>
 
-          <h3>Agents et assistants d’IA</h3>
+          <h3>Agents</h3>
           <p>
-            Chaque agent connu (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Ollama…)
-            apparaît avec son état (en cours, nombre de processus, ou dernière apparition), les
-            programmes qu’il a lancés et les domaines contactés avec le volume envoyé. Dépliez la
-            liste pour voir chaque destination, le programme qui l’a jointe et le volume dans les
-            deux sens.
+            Chaque agent connu (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Amp, Kiro,
+            Amazon Q, Qwen Code, Warp, Ollama…) apparaît avec son état, les programmes qu’il a
+            lancés et les sites contactés. Chaque site est qualifié : <em>service d’IA</em>,
+            <em>outil de développement</em> (dépôts de code, registres de paquets),
+            <span class="pill yellow">télémétrie</span> (mesure d’usage et rapports d’erreurs,
+            comme Datadog, Sentry ou Statsig), <em>adresse sans nom</em> ou <em>hors liste</em> (ce
+            que le confinement bloquerait). Le panneau de détails montre les envois
+            <strong>heure par heure</strong> et permet d’autoriser ou de bloquer un site pour cet
+            agent.
           </p>
           <figure>
-            <img src="../img/ai-agents-short-fr.jpg" width="855" height="375" loading="lazy" alt="Agents Claude et Claude Code avec leurs destinations, badges IA et hors liste." />
-            <figcaption>Agents dépliés. « IA » signale un service d’IA ; « hors liste » marque une destination que le confinement bloquerait.</figcaption>
+            <img src="../img/ai-agents-fr.jpg" width="1356" height="448" loading="lazy" alt="Onglet Agents : Claude Code déplié avec ses envois heure par heure, ses sites marqués IA ou télémétrie, et les boutons Confiner, Laisse et Budget." />
+            <figcaption>L’onglet Agents : envois heure par heure, badge télémétrie et menus Confiner, Laisse et Budget.</figcaption>
           </figure>
           <ul>
             <li>
-              <strong>Confiner</strong> : l’agent ne joint plus que ses services d’IA, les dépôts
-              de code et les registres de paquets ; tout le reste est bloqué.
-              <strong>Libérer</strong> supprime ces règles.
+              <strong>Confiner</strong> : l’agent <em>et les programmes qu’il lance</em> (curl, git,
+              npm…) ne joignent plus que ses services d’IA, les dépôts de code, les registres de
+              paquets et le réseau local ; tout le reste est bloqué, avec la raison « Agent
+              confiné » dans l’historique. L’extension aux programmes lancés est une option, active
+              par défaut. <strong>Libérer</strong> supprime ces règles.
             </li>
             <li>
-              <strong>Laisse</strong> (15 minutes, 1 heure ou 4 heures) : pendant cette durée,
-              chaque nouvelle destination de l’agent vous est demandée, même s’il a une règle
-              « toute l’app ». <strong>Retirer la laisse</strong> y met fin plus tôt.
+              <strong>Laisse</strong> (15 minutes, 1 heure ou 4 heures) : chaque nouvelle
+              destination de l’agent vous est demandée, même s’il a une règle « toute l’app ».
+            </li>
+            <li>
+              <strong>Bloquer la télémétrie</strong> : un clic crée, pour cet agent, une règle de
+              blocage par domaine de télémétrie contacté.
+            </li>
+            <li>
+              <strong>Budget d’envoi</strong> : le volume que l’agent et ses programmes peuvent
+              envoyer chaque jour. Alerte à 80 % puis à 100 %, et, si vous le choisissez, blocage de
+              l’agent jusqu’à minuit une fois le budget dépassé. <strong>Lever le blocage</strong>
+              le laisse se reconnecter jusqu’au lendemain.
             </li>
             <li><strong>Oublier cette activité</strong> efface la liste des destinations de l’agent.</li>
           </ul>
-          <div class="tip">
-            <p>
-              Un agent qui ne s’est pas encore connecté est indiqué <em>pas encore vu par le
-              pare-feu</em> : Confiner et Laisse deviennent disponibles après sa première connexion.
-            </p>
-          </div>
+          <p>
+            Les serveurs de modèles locaux (Ollama sur le port 11434, LM Studio sur 1234, Jan sur
+            1337, llama.cpp) sont listés ici aussi, avec un avertissement quand l’un d’eux est
+            ouvert au réseau, donc utilisable par n’importe quel appareil du même Wi-Fi, et la
+            façon de le refermer.
+          </p>
 
-          <h3>Modèles locaux et serveurs MCP</h3>
+          <h3>MCP</h3>
+          <p>
+            Les serveurs MCP donnent des outils aux agents (fichiers, navigateur, services en
+            ligne). DarkSlayer Gate lit les fichiers de configuration connus (Claude, Claude Code,
+            Cursor, Windsurf, VS Code, Gemini CLI, Codex, LM Studio, Zed), repère ceux qui tournent
+            et signale :
+          </p>
           <ul>
+            <li>les serveurs <strong>nouveaux ou modifiés</strong> depuis le dernier relevé, jusqu’à ce que vous les marquiez comme vus ;</li>
+            <li>les serveurs <strong>non déclarés</strong> : en cours, mais absents de tout fichier de configuration ;</li>
             <li>
-              <strong>Modèles locaux</strong> : les serveurs de modèles à l’écoute sur votre Mac
-              (Ollama sur le port 11434, LM Studio sur 1234, Jan sur 1337, llama.cpp). DarkSlayer
-              Gate vous prévient quand l’un d’eux est ouvert au réseau, donc utilisable par
-              n’importe quel appareil du même Wi-Fi, et indique comment le refermer.
-            </li>
-            <li>
-              Les <strong>serveurs MCP</strong> donnent des outils aux agents (fichiers,
-              navigateur, services en ligne). DarkSlayer Gate lit les fichiers de configuration
-              connus (Claude, Claude Code, Cursor, Windsurf, VS Code, Gemini CLI, Codex, LM Studio,
-              Zed) et repère ceux qui tournent, locaux ou distants. Les valeurs des clés et des
-              jetons ne sont jamais lues ni affichées.
+              les serveurs <strong>à risque</strong> : paquet téléchargé à chaque lancement sans
+              version fixée, serveur distant joint en HTTP sans chiffrement, commande qui télécharge
+              un script et l’exécute, accès à tout le disque ou au dossier personnel, clé ou jeton
+              écrit dans la ligne de commande.
             </li>
           </ul>
+          <p>Les clés et les jetons ne sont jamais affichés en entier ni enregistrés.</p>
           <figure>
-            <img src="../img/ai-security-mcp-fr.jpg" width="804" height="730" loading="lazy" alt="Bas de la page Sécurité IA : agents, modèles locaux, serveurs MCP, alertes et ce que macOS ne permet pas." />
-            <figcaption>Le bas de la page.</figcaption>
+            <img src="../img/ai-mcp-fr.jpg" width="1356" height="258" loading="lazy" alt="Onglet MCP avec deux serveurs de test signalés : sans chiffrement, version non fixée et accès large aux fichiers." />
+            <figcaption>Deux serveurs MCP de test et leurs risques.</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/ai-panel-fr.jpg" width="1356" height="278" loading="lazy" alt="Panneau Détails et actions d’un serveur MCP : client, type, commande, fichier, risques expliqués et actions." />
+            <figcaption>Le panneau Détails et actions, ici pour un serveur MCP.</figcaption>
+          </figure>
+
+          <h3>Clés</h3>
+          <p>
+            DarkSlayer Gate cherche les <strong>clés d’API écrites en clair</strong> dans les
+            fichiers de configuration MCP et dans ceux où elles traînent souvent (fichiers de
+            démarrage du terminal comme <code>.zshrc</code>, fichiers <code>.env</code>, certains
+            réglages d’agents). Tout programme lancé dans votre session peut les lire. Pour chaque
+            clé trouvée : le service, le fichier et une forme masquée, un bouton pour afficher le
+            fichier dans le Finder et un conseil : ranger la clé dans le trousseau ou un
+            gestionnaire de secrets, et la révoquer chez le fournisseur si le fichier a pu être
+            partagé. Une clé peut être ignorée. Les clés ne sont ni gardées ni envoyées : il n’en
+            reste qu’une forme masquée et une empreinte. La recherche se désactive dans l’onglet
+            Alertes.
+          </p>
+          <figure>
+            <img src="../img/ai-keys-fr.jpg" width="1356" height="163" loading="lazy" alt="Onglet Clés : une clé Anthropic de test trouvée en clair, affichée masquée avec son fichier et sa ligne." />
+            <figcaption>Une (fausse) clé trouvée en clair, toujours masquée.</figcaption>
           </figure>
 
           <h3>Alertes et rapport IA</h3>
           <ul>
-            <li>Alertes, chacune avec son interrupteur : gros envoi vers un service d’IA (plus de 20 Mo sur une connexion), un agent contacte un domaine qu’il n’avait jamais joint, un serveur de modèles local est ouvert au réseau. Elles arrivent dans <a href="#anomalies">Anomalies</a>, avec une bannière.</li>
+            <li>
+              Alertes, chacune avec son interrupteur : gros envoi vers un service d’IA (plus de
+              20 Mo sur une connexion), un agent contacte un domaine qu’il n’avait jamais joint, un
+              serveur de modèles local ouvert au réseau, une clé d’API en clair, un serveur MCP
+              ajouté ou modifié, un agent qui approche puis dépasse son budget d’envoi. Elles
+              arrivent dans <a href="#anomalies">Anomalies</a>, avec une bannière.
+            </li>
             <li>Menu <strong>Rapport IA</strong> : mois en cours ou mois dernier, en Markdown et CSV, dans <span class="path">Documents › Rapports DarkSlayer Gate</span>.</li>
           </ul>
 
           <div class="limit">
             <p>
               DarkSlayer Gate voit les destinations et les volumes, jamais le contenu des échanges
-              (chiffrés) : il ne peut pas dire quels fichiers ou quel texte partent vers une IA.
-              Les règles valent par programme : le confinement et la laisse couvrent l’agent
-              lui-même, pas les outils qu’il lance (curl, git, npm), qui gardent leurs propres
-              règles ; leur activité est quand même rattachée à l’agent. Les lignes de commande et
-              les ports ne sont lisibles que pour vos propres programmes. Un serveur MCP lancé sans
-              mot reconnaissable dans sa commande et absent des fichiers de configuration n’est pas
-              repéré.
-            </p>
-          </div>
-
-          <h3>Bientôt</h3>
-          <div class="warn">
-            <p>
-              Ces améliorations sont en cours et seront décrites ici une fois dans l’app : un
-              catalogue de services d’IA élargi, une catégorie « télémétrie » à part, la détection
-              de clés d’API exposées, le repérage des serveurs MCP à risque, un confinement étendu
-              aux outils lancés par l’agent, un budget d’envoi par agent, un interrupteur « IA en
-              pause », un résumé avec onglets, une chronologie par agent et un panneau de détails.
+              (chiffrés) : il ne peut pas dire quels fichiers ou quel texte partent vers une IA. Le
+              confinement suit les programmes lancés par l’agent tant qu’ils restent ses
+              descendants : un programme qui se détache (service en arrière-plan) y échappe, et un
+              agent qui vient d’être relancé n’est couvert qu’au relevé suivant (30 secondes au
+              plus). La laisse et le blocage au budget ne valent que pour l’agent lui-même.
+              « IA en pause » bloque les services du catalogue, pas un service inconnu. Les clés
+              d’API ne sont cherchées que dans les fichiers connus et reconnues à leur forme. Un
+              serveur MCP lancé sans mot reconnaissable dans sa commande et absent des fichiers de
+              configuration n’est pas repéré.
             </p>
           </div>
         </section>

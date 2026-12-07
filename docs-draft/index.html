@@ -443,112 +443,172 @@
           <p>
             AI assistants and agents can read your files, run commands and call online services.
             The <strong>AI security</strong> page shows which apps talk to AI services, which
-            agents run on your Mac, and lets you restrict them. The inventory is refreshed every
-            30 seconds; <strong>Refresh</strong> runs it at once. While the history is still
-            loading after launch, the page shows <em>Analysis in progress…</em>.
+            agents run on your Mac and what tools they were given, and lets you restrict them. The
+            inventory is refreshed every 30 seconds; <strong>Refresh</strong> runs it at once.
+            While the history is still loading after launch, the page shows <em>Analysis in
+            progress…</em>.
+          </p>
+
+          <h3>Summary and score</h3>
+          <p>
+            At the top, a <strong>summary</strong> gives an <strong>AI security score</strong> out
+            of 100: <span class="pill green">85 and above</span> all good,
+            <span class="pill yellow">60 to 84</span> worth a look,
+            <span class="pill red">below 60</span> to handle. Each point to handle (an API key in
+            plain text, a model server open to the network, hidden AI, a risky, new or undeclared
+            MCP server, an agent over its budget) costs points and opens the right tab when you
+            click it. When there is nothing to handle, the summary says so.
           </p>
           <figure>
-            <img src="img/ai-security.jpg" width="804" height="730" loading="lazy" alt="AI security page listing AI services contacted, AI agents and assistants, local models and MCP servers." />
+            <img src="img/ai-summary-fr.jpg" width="1356" height="363" loading="lazy" alt="AI security page: summary with a score of 73 out of 100, two points to handle, tabs and the Services list." />
+            <figcaption>Summary, score and the Services tab (French interface, test data).</figcaption>
           </figure>
-
-          <h3>AI services contacted (last 7 days)</h3>
           <p>
-            One line per app and AI service (Anthropic, OpenAI, Google, Mistral, GitHub Copilot,
-            Hugging Face, xAI…), with connections, data sent and received, and a badge:
+            The page is then split into five tabs: <strong>Services</strong>,
+            <strong>Agents</strong>, <strong>MCP</strong>, <strong>Keys</strong> and
+            <strong>Alerts</strong>. Clicking a line in any tab opens a <strong>details and
+            actions</strong> panel on the right.
+          </p>
+
+          <h3>Pause AI</h3>
+          <p>
+            <strong>Pause AI</strong> blocks every online AI service in the catalog, for all apps,
+            browsers included: for 15 minutes, 1 hour, 4 hours or until you click
+            <strong>Resume AI</strong>. Blocked connections show the reason “AI paused”.
+          </p>
+
+          <h3>Services</h3>
+          <p>
+            AI services contacted over the last 7 days, one line per app and service. The catalog
+            covers the main providers (Anthropic, OpenAI, Google, Mistral, GitHub Copilot,
+            Microsoft Copilot, Hugging Face, xAI, Meta AI, Perplexity…), coding tools (Tabnine,
+            Sourcegraph, JetBrains AI, Amazon Q, Kiro, Augment, Devin…), image, video and voice
+            services (Midjourney, Runway, Suno, Deepgram…) and inference platforms (Cerebras,
+            DeepInfra, NVIDIA NIM, fal…). Each line has a badge:
           </p>
           <ul>
             <li><span class="pill orange">Agent or assistant</span> an app made to work with AI (Claude, ChatGPT, Cursor…).</li>
             <li><span class="pill blue">Browser</span> AI used from a web page.</li>
             <li>
               <span class="pill yellow">Hidden AI</span> an app that is neither an assistant nor a
-              browser but still talks to an AI service. It is not necessarily bad, but it is worth
-              knowing: the banner at the top counts these apps.
+              browser but still talks to an AI service. Not necessarily bad, but worth knowing.
             </li>
           </ul>
           <p>
             Anthropic addresses are recognized even when an app connects by IP address without a
-            domain name. The <strong>⊖</strong> button at the end of a line blocks that service
-            for that app; the line’s menu also opens the app’s history.
+            domain name. From a line you can block that service for that app, or for all apps.
           </p>
 
-          <h3>AI agents and assistants</h3>
+          <h3>Agents</h3>
           <p>
-            Each known agent (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Ollama…)
-            appears with its state (running, number of processes, or last time seen), the
-            programs it launched, and the domains it contacted with the volume sent. Unfold the
-            list to see each destination, the program that reached it and the volume in both
-            directions.
+            Each known agent (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Amp, Kiro,
+            Amazon Q, Qwen Code, Warp, Ollama…) appears with its state, the programs it launched
+            and the sites it contacted. Each site is labelled: <em>AI service</em>,
+            <em>development tool</em> (code repositories, package registries),
+            <span class="pill yellow">telemetry</span> (usage measurement and crash reports, such
+            as Datadog, Sentry or Statsig), <em>unnamed address</em> or <em>outside the list</em>
+            (what confinement would block). The details panel shows the send history
+            <strong>hour by hour</strong> and lets you allow or block a site for that agent.
           </p>
           <figure>
-            <img src="img/ai-agents-short-fr.jpg" width="855" height="375" loading="lazy" alt="Claude and Claude Code agents with their destinations, AI badges and outside-list destinations." />
-            <figcaption>Agents unfolded (French interface). « IA » marks an AI service; « hors liste » (outside the list) marks a destination that confinement would block.</figcaption>
+            <img src="img/ai-agents-fr.jpg" width="1356" height="448" loading="lazy" alt="Agents tab: Claude Code unfolded with its hour-by-hour send chart, its sites labelled AI or telemetry, and the Confine, Leash and Budget buttons." />
+            <figcaption>The Agents tab: send chart, telemetry badge and the Confine, Leash and Budget menus (French interface).</figcaption>
           </figure>
           <ul>
             <li>
-              <strong>Confine</strong>: the agent can only reach its AI services, code
-              repositories and package registries; everything else is blocked.
+              <strong>Confine</strong>: the agent <em>and the programs it launches</em> (curl, git,
+              npm…) can only reach its AI services, code repositories, package registries and the
+              local network; everything else is blocked, with the reason “Confined agent” in
+              History. Extending confinement to launched programs is an option, on by default.
               <strong>Release</strong> removes these rules.
             </li>
             <li>
-              <strong>Leash</strong> (15 minutes, 1 hour or 4 hours): during that time, every new
-              destination of the agent is asked to you, even if it has a “whole app” rule.
-              <strong>Remove leash</strong> ends it early.
+              <strong>Leash</strong> (15 minutes, 1 hour or 4 hours): every new destination of the
+              agent is asked to you, even if it has a “whole app” rule.
+            </li>
+            <li>
+              <strong>Block telemetry</strong>: one click creates a block rule, for that agent, for
+              each telemetry domain it contacted.
+            </li>
+            <li>
+              <strong>Send budget</strong>: the volume the agent and its programs may send per day.
+              You get an alert at 80 % and at 100 %, and you can choose to block the agent until
+              midnight once the budget is exceeded. <strong>Lift the block</strong> lets it
+              connect again until the next day.
             </li>
             <li><strong>Forget this activity</strong> clears the agent’s list of destinations.</li>
           </ul>
-          <div class="tip">
-            <p>
-              An agent that has not yet made a connection is shown as <em>not seen by the firewall
-              yet</em>: Confine and Leash become available after its first connection.
-            </p>
-          </div>
+          <p>
+            Local model servers (Ollama on port 11434, LM Studio on 1234, Jan on 1337, llama.cpp)
+            are listed here too, with a warning when one is open to the network, so any device on
+            the same Wi-Fi could use it, and how to close it.
+          </p>
 
-          <h3>Local models and MCP servers</h3>
+          <h3>MCP</h3>
+          <p>
+            MCP servers give agents tools (files, browser, online services). DarkSlayer Gate reads
+            the known configuration files (Claude, Claude Code, Cursor, Windsurf, VS Code, Gemini
+            CLI, Codex, LM Studio, Zed), spots the servers that are running, and flags:
+          </p>
           <ul>
+            <li><strong>New or changed</strong> servers since the last scan, until you mark them as seen.</li>
+            <li><strong>Undeclared</strong> servers: running but absent from every configuration file.</li>
             <li>
-              <strong>Local models</strong>: model servers listening on your Mac (Ollama on port
-              11434, LM Studio on 1234, Jan on 1337, llama.cpp). DarkSlayer Gate warns you when
-              one is open to the network, so any device on the same Wi-Fi could use it, and tells
-              you how to close it.
-            </li>
-            <li>
-              <strong>MCP servers</strong> give agents tools (files, browser, online services).
-              DarkSlayer Gate reads the known configuration files (Claude, Claude Code, Cursor,
-              Windsurf, VS Code, Gemini CLI, Codex, LM Studio, Zed) and spots the servers that are
-              running, local or remote. Key and token values are never read or shown.
+              <strong>Risky</strong> servers: package downloaded at each launch with no fixed
+              version, remote server reached over plain HTTP, command that downloads a script and
+              runs it, access to the whole disk or home folder, key or token written in the command
+              line.
             </li>
           </ul>
+          <p>Keys and tokens are never shown in full nor stored.</p>
           <figure>
-            <img src="img/ai-security-mcp-fr.jpg" width="804" height="730" loading="lazy" alt="Lower part of the AI security page: agents, local models, MCP servers, alerts and what macOS does not allow." />
-            <figcaption>Lower part of the page (French interface).</figcaption>
+            <img src="img/ai-mcp-fr.jpg" width="1356" height="258" loading="lazy" alt="MCP tab with two test servers flagged: unencrypted, unpinned version and broad file access." />
+            <figcaption>Two test MCP servers and their risks (French interface).</figcaption>
+          </figure>
+          <figure>
+            <img src="img/ai-panel-fr.jpg" width="1356" height="278" loading="lazy" alt="Details and actions panel for an MCP server: client, type, command, file, risks explained, and actions." />
+            <figcaption>The details and actions panel, here for an MCP server (French interface).</figcaption>
+          </figure>
+
+          <h3>Keys</h3>
+          <p>
+            DarkSlayer Gate looks for <strong>API keys written in plain text</strong> in MCP
+            configuration files and in the files where they often end up (shell startup files such
+            as <code>.zshrc</code>, <code>.env</code> files, some agent settings). Any program run
+            in your session can read them. For each key found you see the service, the file and a
+            masked form, with a button to reveal the file in Finder and advice: move the key to the
+            Keychain or a secrets manager, and revoke it at the provider if the file may have been
+            shared. A key can be ignored. Keys are never kept or sent: only a masked form and a
+            fingerprint remain. The search can be turned off in the Alerts tab.
+          </p>
+          <figure>
+            <img src="img/ai-keys-fr.jpg" width="1356" height="163" loading="lazy" alt="Keys tab: a test Anthropic key found in plain text, shown masked with its file and line." />
+            <figcaption>A (fake) key found in plain text, always masked (French interface).</figcaption>
           </figure>
 
           <h3>Alerts and AI report</h3>
           <ul>
-            <li>Alerts, each with its own switch: large upload to an AI service (over 20 MB on one connection), an agent contacting a domain it never reached before, a local model server open to the network. They arrive in <a href="#anomalies">Anomalies</a> with a banner.</li>
+            <li>
+              Alerts, each with its own switch: large upload to an AI service (over 20 MB on one
+              connection), an agent contacting a domain it never reached, a local model server open
+              to the network, an API key in plain text, an MCP server added or changed, an agent
+              nearing then exceeding its send budget. They arrive in
+              <a href="#anomalies">Anomalies</a> with a banner.
+            </li>
             <li><strong>AI report</strong> menu: current or last month, as Markdown and CSV, in the reports folder of your Documents.</li>
           </ul>
 
           <div class="limit">
             <p>
               DarkSlayer Gate sees destinations and volumes, never the content of the exchanges
-              (encrypted): it cannot tell which files or text go to an AI. Rules apply per
-              program: confinement and leash cover the agent itself, not the tools it launches
-              (curl, git, npm), which keep their own rules, though their activity is still linked
-              to the agent. Command lines and ports are only readable for your own programs. An
+              (encrypted): it cannot tell which files or text go to an AI. Confinement follows the
+              programs an agent launches as long as they remain its descendants: a program that
+              detaches (background service) escapes it, and a freshly relaunched agent is only
+              covered at the next scan (30 seconds at most). The leash and the budget block apply
+              to the agent itself. “Pause AI” blocks the services in the catalog, not an unknown
+              service. API keys are only searched in known files and recognized by their shape. An
               MCP server launched with no recognizable word in its command and absent from the
               configuration files is not spotted.
-            </p>
-          </div>
-
-          <h3>Coming soon</h3>
-          <div class="warn">
-            <p>
-              These improvements are being built and will be described here once they are in
-              the app: a wider catalog of AI services, a separate “telemetry” category, detection
-              of exposed API keys, flagging of risky MCP servers, confinement extended to the
-              tools an agent launches, a send budget per agent, an “AI pause” switch, a summary
-              with tabs, a per-agent timeline and a detail panel.
             </p>
           </div>
         </section>

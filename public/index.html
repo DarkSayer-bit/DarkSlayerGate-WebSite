@@ -294,15 +294,15 @@
               <h3>Download scanning</h3>
               <p>
                 Every file landing in Downloads is checked with the YARA-X engine and Apple’s
-                XProtect rules. If something is detected, it goes to a quarantine you can restore
-                from.
+                XProtect rules, kept up to date by macOS (version and date shown). If something is
+                detected, it goes to a quarantine you can restore from.
               </p>
             </article>
             <article class="card">
               <h3>Visible encryption</h3>
               <p>
                 A padlock shows TLS 1.3, TLS 1.2 or plain HTTP, and a shield flags exchanges
-                protected by post-quantum cryptography. HTTP/3 as an option.
+                protected by post-quantum cryptography, over TCP and, as an option, over HTTP/3 (QUIC).
               </p>
             </article>
             <article class="card">
@@ -369,6 +369,17 @@
               />
               <figcaption>Share of encrypted connections, including post-quantum TLS 1.3.</figcaption>
             </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/http3.jpg"
+                width="689"
+                height="170"
+                loading="lazy"
+                alt="An HTTP/3 connection protected by post-quantum key exchange, shown in the inspector."
+              />
+              <figcaption>HTTP/3 with post-quantum key exchange, in the inspector.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -386,22 +397,51 @@
           </div>
           <ul class="ia-list">
             <li>
-              <h3>Inventory</h3>
-              <p>Finds running AI apps and agents, and MCP servers that are configured or running.</p>
+              <h3>Inventory and score</h3>
+              <p>Finds AI apps, agents, local models and MCP servers, and sums it all up in an AI security score out of 100.</p>
             </li>
             <li>
-              <h3>Sites contacted</h3>
-              <p>Lists, for each agent, the services it talks to.</p>
+              <h3>Hidden AI</h3>
+              <p>Spots apps that talk to AI services without being assistants or browsers, across a catalog of more than 60 services.</p>
             </li>
             <li>
-              <h3>Leash mode</h3>
-              <p>An agent on a leash needs your approval for every new destination.</p>
+              <h3>Confinement</h3>
+              <p>A confined agent, and the tools it launches (curl, git, npm…), can only reach its AI services, code repositories and package registries.</p>
             </li>
             <li>
-              <h3>Data leaks</h3>
-              <p>Unusual uploads are flagged, and a monthly AI report sums it all up.</p>
+              <h3>Leash and send budget</h3>
+              <p>An agent on a leash needs your approval for every new destination. A daily send budget can block it until midnight.</p>
+            </li>
+            <li>
+              <h3>Exposed API keys</h3>
+              <p>Finds API keys left in plain text in configuration files, without ever storing or sending them.</p>
+            </li>
+            <li>
+              <h3>Risky MCP servers</h3>
+              <p>Flags MCP servers that are new, changed, undeclared or risky: unpinned package, unencrypted link, downloaded script.</p>
+            </li>
+            <li>
+              <h3>Telemetry</h3>
+              <p>Shows which usage-measurement and crash-report services each agent contacts, and blocks them in one click.</p>
+            </li>
+            <li>
+              <h3>Pause AI</h3>
+              <p>Blocks every online AI service for all apps, for 15 minutes, an hour or until you resume. A monthly AI report sums it all up.</p>
             </li>
           </ul>
+        </div>
+        <div class="wrap strips">
+          <figure>
+            <img
+              class="zoomable"
+              src="/img/captures/securite-ia.jpg"
+              width="760"
+              height="363"
+              loading="lazy"
+              alt="AI security page: a score of 73 out of 100, an API key in plain text and two risky MCP servers to handle, and the AI services contacted by each app."
+            />
+            <figcaption>The AI security page: score, points to handle and AI services contacted (test data).</figcaption>
+          </figure>
         </div>
       </section>
 

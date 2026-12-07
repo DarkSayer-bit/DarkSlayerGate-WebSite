@@ -302,15 +302,16 @@
               <h3>Analyse des téléchargements</h3>
               <p>
                 Chaque fichier arrivé dans Téléchargements est vérifié avec le moteur YARA-X et
-                les règles XProtect d’Apple. En cas de détection, il part en quarantaine,
-                restaurable.
+                les règles XProtect d’Apple, tenues à jour par macOS (version et date affichées).
+                En cas de détection, il part en quarantaine, restaurable.
               </p>
             </article>
             <article class="card">
               <h3>Chiffrement visible</h3>
               <p>
                 Un cadenas indique TLS 1.3, TLS 1.2 ou HTTP en clair, et un bouclier signale
-                les échanges protégés par la cryptographie post-quantique. HTTP/3 en option.
+                les échanges protégés par la cryptographie post-quantique, sur TCP et, en option, sur
+                HTTP/3 (QUIC).
               </p>
             </article>
             <article class="card">
@@ -377,6 +378,17 @@
               />
               <figcaption>Part des connexions chiffrées, dont le TLS 1.3 post-quantique.</figcaption>
             </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/http3.jpg"
+                width="689"
+                height="170"
+                loading="lazy"
+                alt="Une connexion HTTP/3 protégée par un échange de clés post-quantique, dans l’inspecteur."
+              />
+              <figcaption>HTTP/3 avec échange de clés post-quantique, dans l’inspecteur.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -394,22 +406,51 @@
           </div>
           <ul class="ia-list">
             <li>
-              <h3>Inventaire</h3>
-              <p>Repère les apps et agents d’IA en cours d’exécution et les serveurs MCP configurés ou lancés.</p>
+              <h3>Inventaire et note</h3>
+              <p>Repère les apps et agents d’IA, les modèles locaux et les serveurs MCP, et résume le tout par une note de sécurité IA sur 100.</p>
             </li>
             <li>
-              <h3>Sites contactés</h3>
-              <p>Liste, pour chaque agent, les services avec lesquels il communique.</p>
+              <h3>IA cachée</h3>
+              <p>Repère les apps qui parlent à des services d’IA sans être des assistants ni des navigateurs, sur un catalogue de plus de 60 services.</p>
             </li>
             <li>
-              <h3>Mode en laisse</h3>
-              <p>Un agent en laisse doit obtenir votre accord pour chaque nouvelle destination.</p>
+              <h3>Confinement</h3>
+              <p>Un agent confiné, et les outils qu’il lance (curl, git, npm…), ne joignent plus que ses services d’IA, les dépôts de code et les registres de paquets.</p>
             </li>
             <li>
-              <h3>Fuite de données</h3>
-              <p>Les envois inhabituels de données sont signalés, et un rapport mensuel IA récapitule tout.</p>
+              <h3>Laisse et budget d’envoi</h3>
+              <p>Un agent en laisse doit obtenir votre accord pour chaque nouvelle destination. Un budget d’envoi quotidien peut le bloquer jusqu’à minuit.</p>
+            </li>
+            <li>
+              <h3>Clés d’API exposées</h3>
+              <p>Trouve les clés d’API laissées en clair dans les fichiers de configuration, sans jamais les garder ni les envoyer.</p>
+            </li>
+            <li>
+              <h3>Serveurs MCP à risque</h3>
+              <p>Signale les serveurs MCP nouveaux, modifiés, non déclarés ou risqués : paquet sans version fixée, lien non chiffré, script téléchargé.</p>
+            </li>
+            <li>
+              <h3>Télémétrie</h3>
+              <p>Montre quels services de mesure d’usage et de rapports d’erreurs chaque agent contacte, et les bloque d’un clic.</p>
+            </li>
+            <li>
+              <h3>IA en pause</h3>
+              <p>Bloque tous les services d’IA en ligne pour toutes les apps, 15 minutes, une heure ou jusqu’à la reprise. Un rapport IA mensuel récapitule tout.</p>
             </li>
           </ul>
+        </div>
+        <div class="wrap strips">
+          <figure>
+            <img
+              class="zoomable"
+              src="/img/captures/securite-ia.jpg"
+              width="760"
+              height="363"
+              loading="lazy"
+              alt="Page Sécurité IA : une note de 73 sur 100, une clé d’API en clair et deux serveurs MCP à risque à traiter, et les services d’IA contactés par chaque app."
+            />
+            <figcaption>La page Sécurité IA : note, points à traiter et services d’IA contactés (données de test).</figcaption>
+          </figure>
         </div>
       </section>
 
