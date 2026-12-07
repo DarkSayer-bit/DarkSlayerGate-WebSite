@@ -94,12 +94,23 @@ app.post("/api/contact", async (c) => {
   });
 });
 
-// Serve static assets from ./public for all non-API routes
+// Serve static assets from ./public for all non-API routes.
+// The assets response has immutable headers: copy it so the security headers
+// middleware can add CSP/HSTS. Unknown paths get the branded 404 page.
 app.all("*", async (c) => {
   if (c.req.path.startsWith("/api/")) {
     return c.json({ ok: false, error: "Not found" }, 404);
   }
-  return c.env.ASSETS.fetch(c.req.raw);
+  const asset = await c.env.ASSETS.fetch(c.req.raw);
+  if (asset.status === 404) {
+    const lang = c.req.path.startsWith("/fr") ? "/fr/404" : "/404";
+    const page = await c.env.ASSETS.fetch(new URL(lang, c.req.url));
+    return new Response(page.body, {
+      status: 404,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+  return new Response(asset.body, asset);
 });
 
 export default app;
