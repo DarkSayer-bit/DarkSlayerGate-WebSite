@@ -862,3 +862,27 @@ details p {
 .duo > * {
   min-width: 0;
 }
+
+/* Sélecteur de langue */
+.menu a.lang {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem 0.5rem;
+}
+
+.menu a.lang:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .menu a.lang {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+  }
+}

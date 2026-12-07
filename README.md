@@ -5,10 +5,13 @@ Site dynamique et sécurisé propulsé par **Hono** et **Cloudflare Workers** (a
 ## Contenu du site
 Page de présentation de **DarkSlayer Gate**, le pare-feu réseau visuel pour macOS : fonctionnalités, captures d'écran réelles de l'app, vie privée, disponibilité et FAQ. Thème de l'app (noir + orange), logo et icône DSG.
 
-- `public/index.html` : la page (en français).
+- `public/index.html` : la page en anglais (langue par défaut).
+- `public/fr/index.html` : la version française (lien EN/FR dans la barre du haut).
 - `public/styles.css` : le thème, sans police ni ressource externe (compatible avec la CSP stricte du Worker).
 - `public/app.js` : menu mobile et agrandissement des captures.
 - `public/img/` : logo, icônes (favicon, apple-touch-icon, image de partage) et `captures/` (captures de l'app).
+
+- `docs-draft/` : documentation utilisateur détaillée avec captures, **non publiée** (hors de `public/`, donc jamais servie par le Worker). À ouvrir localement : `docs-draft/index.html`.
 
 Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub Pages, n'importe quel hébergeur).
 
