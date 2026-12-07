@@ -2,6 +2,16 @@
 
 Site dynamique et sécurisé propulsé par **Hono** et **Cloudflare Workers** (avec **Workers Static Assets**).
 
+## Contenu du site
+Page de présentation de **DarkSlayer Gate**, le pare-feu réseau visuel pour macOS : fonctionnalités, captures d'écran réelles de l'app, vie privée, disponibilité et FAQ. Thème de l'app (noir + orange), logo et icône DSG.
+
+- `public/index.html` : la page (en français).
+- `public/styles.css` : le thème, sans police ni ressource externe (compatible avec la CSP stricte du Worker).
+- `public/app.js` : menu mobile et agrandissement des captures.
+- `public/img/` : logo, icônes (favicon, apple-touch-icon, image de partage) et `captures/` (captures de l'app).
+
+Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub Pages, n'importe quel hébergeur).
+
 ## Structure
 - `src/index.ts` : Application Hono (en-têtes de sécurité CSP/HSTS, routes `/api/health` et `/api/contact`, service des assets statiques).
 - `public/` : Frontend statique (`index.html`, `styles.css`, `app.js`).

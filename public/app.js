@@ -1,59 +1,59 @@
-async function checkApiHealth() {
-  const badge = document.getElementById("api-status");
-  if (!badge) return;
+// DarkSlayer Gate · petits comportements du site (menu mobile, agrandissement des captures)
 
-  try {
-    const res = await fetch("/api/health");
-    const data = await res.json();
-    if (res.ok && data.ok) {
-      badge.textContent = "API Hono en ligne";
-      badge.classList.add("ok");
-    } else {
-      badge.textContent = "API indisponible";
-    }
-  } catch {
-    badge.textContent = "API hors ligne";
-  }
-}
+function setupMenu() {
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("menu");
+  if (!toggle || !menu) return;
 
-function setupContactForm() {
-  const form = document.getElementById("contact-form");
-  const feedback = document.getElementById("form-feedback");
-  if (!form || !feedback) return;
+  const setOpen = (open) => {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    feedback.textContent = "Envoi en cours...";
-    feedback.className = "feedback";
+  toggle.addEventListener("click", () => {
+    setOpen(!menu.classList.contains("open"));
+  });
 
-    const formData = new FormData(form);
-    const payload = {
-      name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
-      message: String(formData.get("message") ?? ""),
-    };
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        feedback.textContent = data.message;
-        feedback.classList.add("ok");
-        form.reset();
-      } else {
-        feedback.textContent = data.error ?? "Erreur lors de l'envoi.";
-        feedback.classList.add("err");
-      }
-    } catch {
-      feedback.textContent = "Impossible de joindre le serveur.";
-      feedback.classList.add("err");
-    }
+  menu.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement) setOpen(false);
   });
 }
 
-checkApiHealth();
-setupContactForm();
+function setupLightbox() {
+  const dialog = document.getElementById("lightbox");
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  const big = dialog.querySelector("img");
+  const close = dialog.querySelector(".lightbox-close");
+
+  document.querySelectorAll("img.zoomable").forEach((img) => {
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    const open = () => {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      dialog.showModal();
+    };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+
+  close?.addEventListener("click", () => dialog.close());
+  // Un clic en dehors de l'image ferme la visionneuse
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+function setupYear() {
+  const year = document.getElementById("annee");
+  if (year) year.textContent = String(new Date().getFullYear());
+}
+
+setupMenu();
+setupLightbox();
+setupYear();
