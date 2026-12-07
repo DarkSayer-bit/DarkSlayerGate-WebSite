@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="doc.css" />
   </head>
   <body>
-    <div class="draft">Draft · not published · screenshots from a preview build, some in French</div>
+    <div class="draft">Draft · not published · screenshots from a preview build, some in French · <a href="fr/index.html" hreflang="fr" lang="fr">Version française</a></div>
     <div class="layout">
       <nav class="toc" aria-label="Contents">
         <div class="brand">
@@ -140,8 +140,8 @@
           <ul>
             <li>
               <strong>Monitoring</strong>: Live connections, Applications, What’s new, Timeline,
-              Suspicious apps, World map, Link graph, Statistics, DNS log, Anomalies, AI security,
-              Downloads.
+              Suspicious apps, Downloads, AI security, World map, Link graph, Statistics, DNS log,
+              Anomalies.
             </li>
             <li><strong>Control</strong>: Protection, Rules, Blocked, History, Settings.</li>
           </ul>
@@ -150,6 +150,25 @@
             (switch) and which <strong>profile</strong> is in use (Home, Work, Public Wi-Fi…).
             Counters next to the section names show, for example, the number of open connections,
             new items or unread anomalies.
+          </p>
+          <h3>Narrow windows</h3>
+          <p>
+            When the window is narrower than a table, a <strong>horizontal scroll bar</strong>
+            stays visible at the bottom of the page: drag it, or swipe sideways on the trackpad,
+            to reach the right-hand columns (State, volumes…). The details panel on the right
+            stays in place.
+          </p>
+          <figure>
+            <img src="img/scrollbar-fr.jpg" width="761" height="571" loading="lazy" alt="Live connections in a narrow window with the horizontal scroll bar at the bottom." />
+            <figcaption>The scroll bar at the bottom of Live connections (French interface).</figcaption>
+          </figure>
+          <h3>How apps are named</h3>
+          <p>
+            DarkSlayer Gate shows the app you know rather than the hidden process doing the work.
+            Safari’s pages, for example, go through a macOS component called WebKit Networking:
+            it is shown as <strong>Safari (WebKit)</strong>, in live connections as well as in
+            History, Blocked and Rules. Other apps that use WebKit (Mail, App Store…) are
+            grouped under the same name, because macOS does not say which one made the request.
           </p>
         </section>
 
@@ -168,7 +187,7 @@
             <li>Filters at the top: <strong>All</strong>, <strong>Allowed</strong>, <strong>Blocked</strong>, <strong>New</strong>, plus a search field.</li>
             <li>
               Right-click a row to <strong>block</strong> it, for good or for 15 min, 1 h or
-              until the next restart.
+              until the next restart. The same actions are in the inspector (below).
             </li>
             <li>A padlock shows the encryption used (see <a href="#stats">Statistics</a>).</li>
           </ul>
@@ -176,6 +195,12 @@
           <p>Select a connection to open the side panel. It shows:</p>
           <ul>
             <li><strong>Connection</strong>: destination, address and port, country, encryption, direction, process, matching rule.</li>
+            <li>
+              <strong>Actions</strong>: block or allow this destination for the app, block the
+              whole domain (<em>*.example.com</em>) for all apps, block temporarily, block the
+              country, block every connection of the app, or copy the destination. These are the
+              same choices as the right-click menu, one click away.
+            </li>
             <li>
               <strong>App identity</strong>: signer, Apple Team ID, whether it is notarized,
               version, install date, first time seen on the network and the program that launched
@@ -191,6 +216,10 @@
           <figure class="narrow">
             <img src="img/inspector.jpg" width="716" height="872" loading="lazy" alt="Inspector showing the identity of Claude Code, signed by Anthropic and notarized." />
             <figcaption>The inspector, here for an app signed by an identified developer and notarized by Apple.</figcaption>
+          </figure>
+          <figure class="small">
+            <img src="img/actions-panel-fr.jpg" width="563" height="1568" loading="lazy" alt="Inspector for Safari (WebKit) with the Connection, Actions and App identity cards." />
+            <figcaption>The Actions card, here for Safari (WebKit), an Apple component (French interface).</figcaption>
           </figure>
         </section>
 
@@ -320,6 +349,19 @@
               default. The content of encrypted traffic is never read.
             </p>
           </div>
+          <h3>HTTP/3 and post-quantum encryption</h3>
+          <p>
+            Browsers increasingly use <strong>HTTP/3</strong>, which runs over UDP (QUIC) instead
+            of TCP. Turn on <span class="path">Settings › Inspection › Also recognize HTTP/3
+            (QUIC) and its post-quantum encryption</span> to have these connections recognized
+            too. The extension looks at the first packets of each HTTP/3 connection (UDP, port
+            443) in both directions and reads the start of the handshake, whose keys are public.
+            The inspector then shows, for example, <strong>HTTP/3 post-quantum</strong>.
+          </p>
+          <figure>
+            <img src="img/http3-pq-fr.jpg" width="689" height="170" loading="lazy" alt="Inspector showing Encryption: HTTP/3 post-quantum for www.google.com." />
+            <figcaption>An HTTP/3 connection with post-quantum key exchange (French interface: « HTTP/3 post-quantique »).</figcaption>
+          </figure>
           <h3>Reports</h3>
           <ul>
             <li><strong>7-day report</strong> from the Statistics page.</li>
@@ -345,6 +387,11 @@
           <p>
             Reputation comes from lists downloaded to your Mac: <strong>no domain is sent
             elsewhere</strong> to be checked.
+          </p>
+          <p>
+            Click a row to open the <strong>details and actions panel</strong>: block or allow
+            the domain for all apps, block the whole domain (<em>*.example.com</em>), block it
+            temporarily, see it in History or copy it.
           </p>
         </section>
 
@@ -394,25 +441,115 @@
         <section id="ai">
           <h2><span class="num">14</span>AI security</h2>
           <p>
-            AI assistants and agents can read files, run commands and call online services. This
-            page helps you keep track of them.
+            AI assistants and agents can read your files, run commands and call online services.
+            The <strong>AI security</strong> page shows which apps talk to AI services, which
+            agents run on your Mac, and lets you restrict them. The inventory is refreshed every
+            30 seconds; <strong>Refresh</strong> runs it at once. While the history is still
+            loading after launch, the page shows <em>Analysis in progress…</em>.
+          </p>
+          <figure>
+            <img src="img/ai-security.jpg" width="804" height="730" loading="lazy" alt="AI security page listing AI services contacted, AI agents and assistants, local models and MCP servers." />
+          </figure>
+
+          <h3>AI services contacted (last 7 days)</h3>
+          <p>
+            One line per app and AI service (Anthropic, OpenAI, Google, Mistral, GitHub Copilot,
+            Hugging Face, xAI…), with connections, data sent and received, and a badge:
           </p>
           <ul>
+            <li><span class="pill orange">Agent or assistant</span> an app made to work with AI (Claude, ChatGPT, Cursor…).</li>
+            <li><span class="pill blue">Browser</span> AI used from a web page.</li>
             <li>
-              <strong>Inventory</strong> (refreshed every 30 seconds): running AI apps and agents,
-              local servers they listen on, MCP configuration files found on your Mac and MCP
-              servers currently running.
+              <span class="pill yellow">Hidden AI</span> an app that is neither an assistant nor a
+              browser but still talks to an AI service. It is not necessarily bad, but it is worth
+              knowing: the banner at the top counts these apps.
             </li>
-            <li><strong>Sites contacted</strong> by each agent.</li>
-            <li><strong>Confine</strong>: allow only the sites an agent already uses and block the rest.</li>
-            <li>
-              <strong>Leash mode</strong>: the extension asks you about <em>every</em> new
-              destination of a leashed agent.
-            </li>
-            <li>Unusual uploads by an agent are reported, and a <strong>monthly AI report</strong> (Markdown and CSV) sums it up.</li>
           </ul>
+          <p>
+            Anthropic addresses are recognized even when an app connects by IP address without a
+            domain name. The <strong>⊖</strong> button at the end of a line blocks that service
+            for that app; the line’s menu also opens the app’s history.
+          </p>
+
+          <h3>AI agents and assistants</h3>
+          <p>
+            Each known agent (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Ollama…)
+            appears with its state (running, number of processes, or last time seen), the
+            programs it launched, and the domains it contacted with the volume sent. Unfold the
+            list to see each destination, the program that reached it and the volume in both
+            directions.
+          </p>
+          <figure>
+            <img src="img/ai-agents-short-fr.jpg" width="855" height="375" loading="lazy" alt="Claude and Claude Code agents with their destinations, AI badges and outside-list destinations." />
+            <figcaption>Agents unfolded (French interface). « IA » marks an AI service; « hors liste » (outside the list) marks a destination that confinement would block.</figcaption>
+          </figure>
+          <ul>
+            <li>
+              <strong>Confine</strong>: the agent can only reach its AI services, code
+              repositories and package registries; everything else is blocked.
+              <strong>Release</strong> removes these rules.
+            </li>
+            <li>
+              <strong>Leash</strong> (15 minutes, 1 hour or 4 hours): during that time, every new
+              destination of the agent is asked to you, even if it has a “whole app” rule.
+              <strong>Remove leash</strong> ends it early.
+            </li>
+            <li><strong>Forget this activity</strong> clears the agent’s list of destinations.</li>
+          </ul>
+          <div class="tip">
+            <p>
+              An agent that has not yet made a connection is shown as <em>not seen by the firewall
+              yet</em>: Confine and Leash become available after its first connection.
+            </p>
+          </div>
+
+          <h3>Local models and MCP servers</h3>
+          <ul>
+            <li>
+              <strong>Local models</strong>: model servers listening on your Mac (Ollama on port
+              11434, LM Studio on 1234, Jan on 1337, llama.cpp). DarkSlayer Gate warns you when
+              one is open to the network, so any device on the same Wi-Fi could use it, and tells
+              you how to close it.
+            </li>
+            <li>
+              <strong>MCP servers</strong> give agents tools (files, browser, online services).
+              DarkSlayer Gate reads the known configuration files (Claude, Claude Code, Cursor,
+              Windsurf, VS Code, Gemini CLI, Codex, LM Studio, Zed) and spots the servers that are
+              running, local or remote. Key and token values are never read or shown.
+            </li>
+          </ul>
+          <figure>
+            <img src="img/ai-security-mcp-fr.jpg" width="804" height="730" loading="lazy" alt="Lower part of the AI security page: agents, local models, MCP servers, alerts and what macOS does not allow." />
+            <figcaption>Lower part of the page (French interface).</figcaption>
+          </figure>
+
+          <h3>Alerts and AI report</h3>
+          <ul>
+            <li>Alerts, each with its own switch: large upload to an AI service (over 20 MB on one connection), an agent contacting a domain it never reached before, a local model server open to the network. They arrive in <a href="#anomalies">Anomalies</a> with a banner.</li>
+            <li><strong>AI report</strong> menu: current or last month, as Markdown and CSV, in the reports folder of your Documents.</li>
+          </ul>
+
+          <div class="limit">
+            <p>
+              DarkSlayer Gate sees destinations and volumes, never the content of the exchanges
+              (encrypted): it cannot tell which files or text go to an AI. Rules apply per
+              program: confinement and leash cover the agent itself, not the tools it launches
+              (curl, git, npm), which keep their own rules, though their activity is still linked
+              to the agent. Command lines and ports are only readable for your own programs. An
+              MCP server launched with no recognizable word in its command and absent from the
+              configuration files is not spotted.
+            </p>
+          </div>
+
+          <h3>Coming soon</h3>
           <div class="warn">
-            <p>Screenshots of this page will be added once its design is final.</p>
+            <p>
+              These improvements are being built and will be described here once they are in
+              the app: a wider catalog of AI services, a separate “telemetry” category, detection
+              of exposed API keys, flagging of risky MCP servers, confinement extended to the
+              tools an agent launches, a send budget per agent, an “AI pause” switch, a summary
+              with tabs, a per-agent timeline and a detail panel.
+            </p>
           </div>
         </section>
 
@@ -429,6 +566,13 @@
           <figure>
             <img src="img/downloads.jpg" width="850" height="134" loading="lazy" alt="Download scanning settings showing the YARA-X engine and XProtect rule versions." />
           </figure>
+          <p>
+            The page shows which engine is in use and how fresh the rules are, for example
+            <em>“YARA-X engine active: XProtect rules (read from macOS) and your own rules”</em>
+            and <em>“XProtect rules: version …, updated by macOS on …”</em>. The rules are read
+            where macOS keeps them, so each XProtect update from Apple applies at once, with
+            nothing to download.
+          </p>
           <p>A dangerous file is moved to quarantine, where it cannot run. You can restore it or move it to the Trash.</p>
           <figure>
             <img src="img/quarantine.jpg" width="850" height="76" loading="lazy" alt="EICAR test file detected and quarantined." />
@@ -603,6 +747,12 @@
             <strong>History</strong> keeps every connection for 90 days, with filters by period,
             app, country, state, port, night-time and unencrypted connections, and a search field.
           </p>
+          <p>
+            In <strong>Blocked</strong>, <strong>History</strong> and the <strong>DNS log</strong>,
+            a click on a row opens a panel on the right with the details of the connection
+            (state, encryption, reputation) and the same actions as the inspector: block or
+            allow, block the whole domain, block temporarily, see in History, copy.
+          </p>
           <figure>
             <img src="img/history.jpg" width="804" height="730" loading="lazy" alt="History page." />
           </figure>
@@ -614,13 +764,18 @@
           <h3>Appearance and language</h3>
           <p>
             Dark (black and orange, default), light (white and orange) or follow the system.
-            Language: English (US) or French; the app restarts when you click
-            <strong>Relaunch now</strong>.
+            Language: English (US) or French. Picking a language changes nothing yet: the choice
+            is saved, and the app restarts in that language, only when you click
+            <strong>Relaunch now</strong>. <strong>Cancel</strong> keeps the current language.
           </p>
+          <figure>
+            <img src="img/language-fr.jpg" width="507" height="86" loading="lazy" alt="Language setting with Français and English (US), Cancel and Relaunch now buttons." />
+          </figure>
           <h3>Inspection</h3>
           <p>
             <strong>Protocol inspection</strong> identifies the encryption of TCP connections.
-            <strong>HTTP/3 inspection</strong> does the same for QUIC and is off by default.
+            <strong>HTTP/3 inspection</strong> does the same for QUIC and is off by default (see
+            <a href="#stats">Statistics</a>).
           </p>
           <h3>Keyboard shortcuts</h3>
           <p>Global shortcuts work from any app, without accessibility permission:</p>
