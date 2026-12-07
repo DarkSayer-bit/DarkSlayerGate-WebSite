@@ -886,3 +886,31 @@ details p {
     font-size: 0.95rem;
   }
 }
+
+/* Page 404 */
+.notfound {
+  min-height: calc(100vh - 65px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.notfound-inner {
+  display: grid;
+  justify-items: center;
+}
+
+.notfound-inner img {
+  border-radius: 36px;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 0 90px -20px rgba(255, 138, 31, 0.6);
+}
+
+.notfound h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+}
+
+.notfound .cta {
+  justify-content: center;
+}
