@@ -24,3 +24,6 @@ Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub P
 1. Ouvrir ce dossier dans **GitHub Desktop** (*File → Add Local Repository*) et cliquer sur **Publish repository**.
 2. Dans le dashboard **Cloudflare** → **Workers & Pages** → **Create** → **Import a repository**, sélectionner `DarkSayer-bit/DarkSlayer-WebSIte`.
 3. Commande de build : `npm install` (ou laisser vide si géré automatiquement) et commande de déploiement : `npx wrangler deploy`.
+
+## Déploiement automatique
+Chaque commit sur `main` déclenche un build Cloudflare Workers Builds (application GitHub « Cloudflare Workers and Pages ») qui lance `npx wrangler deploy`. Site en ligne : https://darkslayer-website.darkslayer-gate.workers.dev
