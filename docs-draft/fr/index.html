@@ -171,6 +171,20 @@
             apps qui utilisent WebKit (Mail, App Store…) sont regroupées sous ce même nom, car
             macOS ne dit pas laquelle a fait la demande.
           </p>
+          <h3>Aide intégrée</h3>
+          <p>
+            L’app a sa propre aide, en français et en anglais (elle suit la langue de l’app), qui
+            fonctionne sans connexion à Internet. Ouvrez-la depuis <strong>Aide › Aide de
+            DarkSlayer Gate</strong> (⌘?), depuis <strong>Réglages › Aide</strong>, depuis le
+            panneau de la barre des menus, ou avec le bouton <strong>?</strong> de la carte
+            Filtrage : ce bouton ouvre l’aide de la page où vous êtes. Cherchez dans toutes les
+            pages avec ⌘F, revenez en arrière ou avancez avec ⌘[ et ⌘], et cliquez sur une copie
+            d’écran pour l’agrandir.
+          </p>
+          <figure>
+            <img src="../img/help-window.jpg" width="1040" height="740" loading="lazy" alt="La fenêtre d’aide intégrée : sommaire à gauche, recherche en haut, page d’accueil." />
+            <figcaption>La fenêtre d’aide (ici en anglais).</figcaption>
+          </figure>
         </section>
 
         <!-- 4 -->
@@ -268,6 +282,15 @@
             Les apps et domaines qui ont contacté le réseau <strong>pour la première fois</strong>,
             à la date de leur première connexion. Choisissez Aujourd’hui, 7 jours, 30 jours ou
             Tout. Clic droit ou bouton <strong>⋯</strong> sur une ligne pour agir dessus.
+          </p>
+          <p>
+            Un <strong>clic sur une ligne</strong> ouvre une fenêtre contextuelle à côté. Pour une
+            app : sa première connexion, son emplacement ou son identifiant, la règle pour toute
+            l’app et le nombre de domaines qu’elle a été la première à joindre. Pour un domaine :
+            sa première connexion, l’app qui l’a contacté en premier, son domaine principal, la
+            liste de blocage où il figure, chaque étiquette de réputation avec sa signification,
+            et les signes relevés dans le nom. Les actions en dessous sont celles du clic droit ;
+            la fenêtre se ferme après une action, avec ✕, Échap ou un clic ailleurs.
           </p>
           <figure>
             <img src="../img/whats-new.jpg" width="682" height="252" loading="lazy" alt="Page Nouveautés listant les nouvelles apps et les nouveaux domaines du jour." />
@@ -885,12 +908,39 @@
           <h2><span class="num">19</span>Bloquées et Historique</h2>
           <p>
             <strong>Bloquées</strong> liste chaque connexion bloquée avec sa
-            <strong>raison</strong> : la règle, la liste, le pays ou la protection DNS qui l’a
-            arrêtée. Les lignes identiques sont regroupées (×N).
+            <strong>raison</strong> : la règle, la liste de blocage, le pays, Tout bloquer, le mode
+            silencieux, un horaire, IA en pause, un agent confiné, un budget IA dépassé, le DNS
+            hors système… Les lignes identiques sont regroupées (×N).
+          </p>
+          <p>
+            Au-dessus de la liste, le résumé <strong>Par raison</strong> compte les blocages de
+            chaque raison. Cliquez sur une raison pour ne voir que ses blocages ;
+            <strong>Toutes les raisons</strong> réaffiche tout.
           </p>
           <figure>
-            <img src="../img/blocked.jpg" width="1069" height="302" loading="lazy" alt="Connexions bloquées avec réputation, pays et raison." />
+            <img src="../img/blocked-summary.jpg" width="1280" height="810" loading="lazy" alt="Page Bloquées avec le résumé Par raison en haut : liste de blocage, règles, Tout bloquer, budget IA dépassé." />
+            <figcaption>Bloquées, avec le résumé Par raison (ici en anglais).</figcaption>
           </figure>
+          <h3>Pourquoi c’est bloqué ?</h3>
+          <p>
+            Cliquez sur une ligne bloquée : le panneau de droite commence par une carte
+            <strong>Pourquoi c’est bloqué ?</strong>. Elle explique la cause en termes simples
+            (votre règle, avec ses dates de création et d’expiration ; une liste de blocage ; Tout
+            bloquer ; IA en pause ; un budget IA ; un agent confiné ou en laisse ; DNS hors
+            système ; le mode silencieux ou votre politique pour les connexions inconnues ; votre
+            réponse à une alerte), indique combien de fois la même raison a bloqué en 24 heures, et
+            propose l’action qui convient : <strong>Voir la règle</strong>, <strong>Ouvrir
+            Protection</strong>, <strong>Arrêter « Tout bloquer »</strong>, <strong>Lever le
+            blocage jusqu’à minuit</strong>, <strong>Ouvrir Sécurité IA</strong> ou
+            <strong>Autoriser … pendant 1 h</strong>. Les blocages enregistrés avant cette fonction
+            peuvent afficher « Raison non enregistrée » ; un blocage dont la règle a été supprimée
+            depuis affiche « Règle supprimée ».
+          </p>
+          <figure>
+            <img src="../img/blocked-why.jpg" width="1280" height="810" loading="lazy" alt="Historique avec une connexion Météo bloquée sélectionnée : la carte Pourquoi c’est bloqué ? cite la règle toute l’app, sa date de création et le lien Voir la règle." />
+            <figcaption>La carte Pourquoi c’est bloqué ?, en haut du panneau de détails (ici en anglais).</figcaption>
+          </figure>
+          <h3>Historique</h3>
           <p>
             <strong>Historique</strong> garde chaque connexion pendant 90 jours, avec des filtres
             par période, app, pays, état, port, nuit et connexions non chiffrées, et un champ de
@@ -969,6 +1019,7 @@
           <ul>
             <li>Le téléchargement des listes de blocage que vous avez activées, depuis leurs sources publiques.</li>
             <li>La recherche d’empreinte sur MalwareBazaar, seulement si vous l’activez.</li>
+            <li>Vos requêtes DNS, envoyées chiffrées au service choisi, seulement si vous activez <a href="#protection">Chiffrer le DNS</a>.</li>
           </ul>
           <h3>Limites connues</h3>
           <ul>
@@ -993,7 +1044,8 @@
           </p>
           <h3>Un site ou une app ne fonctionne plus</h3>
           <p>
-            Ouvrez <strong>Bloquées</strong>, cherchez l’app ou le domaine et lisez la raison.
+            Ouvrez <strong>Bloquées</strong>, cherchez l’app ou le domaine et cliquez sur la ligne :
+            la carte <strong>Pourquoi c’est bloqué ?</strong> donne la cause et l’action à faire.
             Supprimez ou modifiez la règle en cause, désactivez la liste dans Protection, ou
             ajoutez une règle <strong>Autoriser</strong> pour ce domaine précis.
           </p>

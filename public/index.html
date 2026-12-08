@@ -167,7 +167,10 @@
                 and DarkSlayer Gate applies them to every app, not just your browser.
               </p>
               <ul class="checks">
-                <li>Every blocked connection shows its reason: list, rule, country…</li>
+                <li>
+                  Every block explains itself: a “Why is it blocked?” card names the rule, list or
+                  setting, with the action to undo it, and blocks are summed up by reason.
+                </li>
                 <li>
                   Domain reputation: ad, tracker, domain registered less than 7 days ago,
                   blocklisted.
@@ -306,6 +309,20 @@
               </p>
             </article>
             <article class="card">
+              <h3>Post-Quantum</h3>
+              <p>
+                A dedicated page sorts your encrypted connections into post-quantum ready and still
+                vulnerable, with the key exchange and cipher used by each server.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Encrypted DNS</h3>
+              <p>
+                As an option, your DNS queries leave the Mac encrypted (DNS over HTTPS), with the
+                DNS log and blocking still working. Cloudflare’s anti-malware service by default.
+              </p>
+            </article>
+            <article class="card">
               <h3>DNS log</h3>
               <p>
                 The domain names each app asks for, with their reputation, to understand what is
@@ -331,6 +348,20 @@
               <p>
                 Black and orange theme, or white and orange. Interface in American English or
                 French, with a first-launch guide.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Built-in help</h3>
+              <p>
+                A full help in English and French, inside the app and offline, with search and
+                screenshots. The ? button opens the page you are on.
+              </p>
+            </article>
+            <article class="card">
+              <h3>What’s new</h3>
+              <p>
+                Apps and domains seen for the first time on your Mac. Click a row to see where it
+                comes from, its reputation and what to do.
               </p>
             </article>
           </div>
@@ -493,6 +524,7 @@
                 <li>Analyzes your connections on your Mac, and nowhere else.</li>
                 <li>Geolocates IP addresses with a built-in, offline database.</li>
                 <li>Downloads the blocklists you turn on, just like a browser downloads a page.</li>
+                <li>If you turn on encrypted DNS, sends your DNS queries, encrypted, to the service you choose.</li>
                 <li>Saves its reports and exports in your folders, under your control.</li>
               </ul>
             </div>
@@ -588,6 +620,16 @@
               Yes. Location comes from a built-in IP address database. It is not perfect: a server
               can be misplaced (content delivery networks, VPNs), which is why you can still allow
               a specific domain while its country is blocked.
+            </p>
+          </details>
+          <details>
+            <summary>Can it encrypt my DNS?</summary>
+            <p>
+              Yes, as an option: DarkSlayer Gate reads your DNS queries on the Mac, then sends them
+              encrypted (DNS over HTTPS). The default service is Cloudflare’s anti-malware resolver.
+              Quad9 is offered too, but it has refused queries from France since November 24, 2026.
+              You choose what happens if the service stops answering: wait, or fall back to the
+              network’s DNS so the Internet keeps working.
             </p>
           </details>
           <details>
