@@ -748,6 +748,28 @@
             jour par l’app. Chaque blocage nomme la liste qui l’a causé.
           </p>
 
+          <h3>Chiffrer le DNS</h3>
+          <p>
+            Facultatif (« Chiffrer le DNS (DNS sur HTTPS) »). DarkSlayer Gate lit vos requêtes DNS
+            sur le Mac, puis les envoie chiffrées au service que vous choisissez. Le journal DNS et
+            les blocages continuent de fonctionner. Le réseau et le fournisseur d’accès ne voient
+            plus les noms des sites visités ; le service choisi, lui, les voit : prenez-en un de
+            confiance.
+          </p>
+          <p>
+            L’option <strong>« Si le service chiffré ne répond pas, ne rien envoyer en
+            clair »</strong> décide de ce qui se passe quand le service est injoignable (panne,
+            portail Wi-Fi d’hôtel) :
+          </p>
+          <ul>
+            <li><strong>Activée</strong> : les sites ne s’ouvrent plus tant que le service ne répond pas, mais aucune requête DNS ne part sans chiffrement.</li>
+            <li><strong>Désactivée</strong> : le DNS du réseau prend le relais, sans chiffrement, pour qu’Internet continue de marcher.</li>
+          </ul>
+          <p>
+            Dans les deux cas, les noms locaux (box, imprimante, .local) passent par le DNS du
+            réseau.
+          </p>
+
           <h3>Bloquer le DNS qui contourne le Mac</h3>
           <p>
             Facultatif. Les apps qui interrogent directement un serveur DNS (ports 53 et 853) ou un
@@ -909,7 +931,7 @@
             <li>La localisation par pays peut être fausse pour les CDN et les VPN.</li>
             <li>La détection du chiffrement ne lit que le début de la connexion et couvre TLS 1.3 post-quantique sur TCP ; QUIC est en option.</li>
             <li>Certaines apps n’apparaissent qu’avec une adresse IP dans le journal DNS.</li>
-            <li>Un réglage de DNS chiffré posé par une autre app ne peut pas fonctionner en même temps que le filtre sur macOS.</li>
+            <li>Un réglage de DNS chiffré posé par une autre app ne peut pas fonctionner en même temps que le filtre sur macOS : utilisez l’option « Chiffrer le DNS » de DarkSlayer Gate (voir <a href="#protection">Protection</a>).</li>
           </ul>
         </section>
 

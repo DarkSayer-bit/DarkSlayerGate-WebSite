@@ -729,6 +729,26 @@
             it.
           </p>
 
+          <h3>Encrypt DNS</h3>
+          <p>
+            Optional (“Encrypt DNS (DNS over HTTPS)”). DarkSlayer Gate reads your DNS queries on
+            the Mac, then sends them encrypted to the service you choose. The DNS log and the
+            blocks keep working. The network and the Internet provider no longer see the names of
+            the sites you visit; the chosen service does, so pick one you trust.
+          </p>
+          <p>
+            The option <strong>“If the encrypted service does not answer, send nothing
+            unencrypted”</strong> decides what happens when the service is unreachable (outage,
+            hotel Wi-Fi portal):
+          </p>
+          <ul>
+            <li><strong>On</strong>: websites stop opening while the service does not answer, but no DNS query leaves unencrypted.</li>
+            <li><strong>Off</strong>: the network’s DNS takes over, unencrypted, so the Internet keeps working.</li>
+          </ul>
+          <p>
+            Either way, local names (router, printer, .local) go through the network’s DNS.
+          </p>
+
           <h3>Block DNS that bypasses the Mac</h3>
           <p>
             Optional. Apps that query a DNS server directly (ports 53 and 853) or a known
@@ -885,7 +905,7 @@
             <li>Country location can be wrong for CDNs and VPNs.</li>
             <li>Encryption detection reads only the start of the connection, and covers TLS 1.3 post-quantum over TCP; QUIC is optional.</li>
             <li>Some apps only appear with an IP address in the DNS log.</li>
-            <li>Encrypted DNS settings set by another app cannot run at the same time as the filter on macOS.</li>
+            <li>Encrypted DNS settings set by another app cannot run at the same time as the filter on macOS: use DarkSlayer Gate’s own “Encrypt DNS” option (see <a href="#protection">Protection</a>).</li>
           </ul>
         </section>
 
