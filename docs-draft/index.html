@@ -38,18 +38,19 @@
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. AI security</a></li>
           <li><a href="#downloads">15. Download scanning</a></li>
+          <li><a href="#postquantum">16. Post-Quantum</a></li>
         </ol>
         <h2>Control</h2>
         <ol>
-          <li><a href="#protection">16. Protection</a></li>
-          <li><a href="#rules">17. Rules</a></li>
-          <li><a href="#blocked">18. Blocked and History</a></li>
-          <li><a href="#settings">19. Settings</a></li>
+          <li><a href="#protection">17. Protection</a></li>
+          <li><a href="#rules">18. Rules</a></li>
+          <li><a href="#blocked">19. Blocked and History</a></li>
+          <li><a href="#settings">20. Settings</a></li>
         </ol>
         <h2>Reference</h2>
         <ol>
-          <li><a href="#privacy">20. Privacy and limits</a></li>
-          <li><a href="#trouble">21. Troubleshooting</a></li>
+          <li><a href="#privacy">21. Privacy and limits</a></li>
+          <li><a href="#trouble">22. Troubleshooting</a></li>
         </ol>
       </nav>
 
@@ -655,8 +656,38 @@
         </section>
 
         <!-- 16 -->
+        <section id="postquantum">
+          <h2><span class="num">16</span>Post-Quantum</h2>
+          <p>
+            Someone who records your encrypted traffic today can keep it and decrypt it later, once a
+            large enough quantum computer exists (<em>“harvest now, decrypt later”</em>). What decides
+            it is the <strong>key exchange</strong> chosen at the start of each TLS connection. Classical
+            exchanges (X25519, P-256, RSA, Diffie-Hellman) will not resist; <strong>hybrid</strong>
+            exchanges such as <code>X25519MLKEM768</code>, which add <strong>ML-KEM</strong>
+            (the FIPS 203 post-quantum standard), do.
+          </p>
+          <p>
+            The <strong>Post-Quantum</strong> page lists every encrypted connection (TLS, and HTTP/3
+            when its option is on) as <strong>Ready</strong>, <strong>Vulnerable</strong> or
+            <strong>Undetermined</strong>, one row per app and destination, with the algorithms read
+            in the server’s first answer: TLS version, <strong>key exchange group</strong> and
+            <strong>cipher suite</strong>. Nothing is decrypted and no content is read.
+          </p>
+          <ul>
+            <li><strong>Summary cards</strong>: ready, vulnerable and undetermined connections, and the share that is ready. Click a card to filter.</li>
+            <li><strong>Detected algorithms</strong>: most frequent groups (green = post-quantum, yellow = classical), suites and versions.</li>
+            <li><strong>Details panel</strong>: the status in plain words, the group and its number (e.g. <code>0x11EC</code>), its family, the suite split into exchange, authentication, cipher and hash, and classical weaknesses (RSA without forward secrecy, CBC, RC4, 3DES, SHA-1).</li>
+          </ul>
+          <p>
+            TLS 1.2 never offers a post-quantum exchange, so it is always listed as vulnerable; its
+            curve is sent after the certificate and is not shown. The server certificate itself stays
+            classical everywhere, which does not endanger data already exchanged.
+          </p>
+        </section>
+
+        <!-- 17 -->
         <section id="protection">
-          <h2><span class="num">16</span>Protection</h2>
+          <h2><span class="num">17</span>Protection</h2>
           <p>All the global switches, on one page.</p>
           <figure>
             <img src="img/protection.jpg" width="857" height="746" loading="lazy" alt="Protection page." />
@@ -740,9 +771,9 @@
           </figure>
         </section>
 
-        <!-- 17 -->
+        <!-- 18 -->
         <section id="rules">
-          <h2><span class="num">17</span>Rules</h2>
+          <h2><span class="num">18</span>Rules</h2>
           <p>
             All your rules, grouped by app, with the target, action, profile and expiry. Tick or
             untick a rule to turn it on or off. Select several rules to delete them at once.
@@ -792,9 +823,9 @@
           </figure>
         </section>
 
-        <!-- 18 -->
+        <!-- 19 -->
         <section id="blocked">
-          <h2><span class="num">18</span>Blocked and History</h2>
+          <h2><span class="num">19</span>Blocked and History</h2>
           <p>
             <strong>Blocked</strong> lists every blocked connection with its <strong>reason</strong>:
             the rule, the list, the country or the DNS protection that stopped it. Identical lines
@@ -818,9 +849,9 @@
           </figure>
         </section>
 
-        <!-- 19 -->
+        <!-- 20 -->
         <section id="settings">
-          <h2><span class="num">19</span>Settings</h2>
+          <h2><span class="num">20</span>Settings</h2>
           <h3>Appearance and language</h3>
           <p>
             Dark (black and orange, default), light (white and orange) or follow the system.
@@ -866,9 +897,9 @@
           </figure>
         </section>
 
-        <!-- 20 -->
+        <!-- 21 -->
         <section id="privacy">
-          <h2><span class="num">20</span>Privacy and limits</h2>
+          <h2><span class="num">21</span>Privacy and limits</h2>
           <h3>What stays on your Mac</h3>
           <ul>
             <li>Connections, history, rules, anomalies and reports.</li>
@@ -889,9 +920,9 @@
           </ul>
         </section>
 
-        <!-- 21 -->
+        <!-- 22 -->
         <section id="trouble">
-          <h2><span class="num">21</span>Troubleshooting</h2>
+          <h2><span class="num">22</span>Troubleshooting</h2>
           <h3>“Extension not connected”</h3>
           <p>
             Check that DarkSlayer Gate is on in
