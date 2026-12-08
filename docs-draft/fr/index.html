@@ -37,18 +37,19 @@
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. Sécurité IA</a></li>
           <li><a href="#downloads">15. Analyse des téléchargements</a></li>
+          <li><a href="#postquantum">16. Post Quantique</a></li>
         </ol>
         <h2>Contrôle</h2>
         <ol>
-          <li><a href="#protection">16. Protection</a></li>
-          <li><a href="#rules">17. Règles</a></li>
-          <li><a href="#blocked">18. Bloquées et Historique</a></li>
-          <li><a href="#settings">19. Réglages</a></li>
+          <li><a href="#protection">17. Protection</a></li>
+          <li><a href="#rules">18. Règles</a></li>
+          <li><a href="#blocked">19. Bloquées et Historique</a></li>
+          <li><a href="#settings">20. Réglages</a></li>
         </ol>
         <h2>Référence</h2>
         <ol>
-          <li><a href="#privacy">20. Confidentialité et limites</a></li>
-          <li><a href="#trouble">21. Dépannage</a></li>
+          <li><a href="#privacy">21. Confidentialité et limites</a></li>
+          <li><a href="#trouble">22. Dépannage</a></li>
         </ol>
       </nav>
 
@@ -672,8 +673,38 @@
         </section>
 
         <!-- 16 -->
+        <section id="postquantum">
+          <h2><span class="num">16</span>Post Quantique</h2>
+          <p>
+            Quelqu’un qui enregistre aujourd’hui votre trafic chiffré peut le garder et le déchiffrer
+            plus tard, quand un ordinateur quantique assez puissant existera (« <em>enregistrer maintenant,
+            déchiffrer plus tard</em> »). Tout dépend de l’<strong>échange de clés</strong> choisi au début
+            de chaque connexion TLS. Les échanges classiques (X25519, P-256, RSA, Diffie-Hellman) n’y
+            résisteront pas ; les échanges <strong>hybrides</strong> comme <code>X25519MLKEM768</code>,
+            qui ajoutent <strong>ML-KEM</strong> (la norme post-quantique FIPS 203), si.
+          </p>
+          <p>
+            La page <strong>Post Quantique</strong> classe chaque connexion chiffrée (TLS, et HTTP/3 quand
+            son option est activée) en <strong>Prête</strong>, <strong>Vulnérable</strong> ou
+            <strong>Indéterminée</strong>, une ligne par app et destination, avec les algorithmes lus dans
+            la première réponse du serveur : version de TLS, <strong>groupe d’échange de clés</strong> et
+            <strong>suite de chiffrement</strong>. Rien n’est déchiffré, aucun contenu n’est lu.
+          </p>
+          <ul>
+            <li><strong>Cartes de résumé</strong> : connexions prêtes, vulnérables et indéterminées, et part des prêtes. Cliquez sur une carte pour filtrer.</li>
+            <li><strong>Algorithmes détectés</strong> : groupes les plus fréquents (vert = post-quantique, jaune = classique), suites et versions.</li>
+            <li><strong>Panneau de détail</strong> : l’état expliqué en clair, le groupe et son numéro (par ex. <code>0x11EC</code>), sa famille, la suite décomposée en échange, authentification, chiffrement et hachage, et les faiblesses classiques (RSA sans confidentialité persistante, CBC, RC4, 3DES, SHA-1).</li>
+          </ul>
+          <p>
+            TLS 1.2 ne propose jamais d’échange post-quantique : il est toujours classé vulnérable ; sa
+            courbe est envoyée après le certificat et n’est pas affichée. Le certificat du serveur reste
+            classique partout, ce qui ne met pas en danger les données déjà échangées.
+          </p>
+        </section>
+
+        <!-- 17 -->
         <section id="protection">
-          <h2><span class="num">16</span>Protection</h2>
+          <h2><span class="num">17</span>Protection</h2>
           <p>Tous les interrupteurs globaux, sur une seule page.</p>
           <figure>
             <img src="../img/protection.jpg" width="857" height="746" loading="lazy" alt="Page Protection." />
@@ -796,9 +827,9 @@
           </figure>
         </section>
 
-        <!-- 17 -->
+        <!-- 18 -->
         <section id="rules">
-          <h2><span class="num">17</span>Règles</h2>
+          <h2><span class="num">18</span>Règles</h2>
           <p>
             Toutes vos règles, regroupées par app, avec la cible, l’action, le profil et
             l’échéance. Cochez ou décochez une règle pour l’activer ou la désactiver.
@@ -849,9 +880,9 @@
           </figure>
         </section>
 
-        <!-- 18 -->
+        <!-- 19 -->
         <section id="blocked">
-          <h2><span class="num">18</span>Bloquées et Historique</h2>
+          <h2><span class="num">19</span>Bloquées et Historique</h2>
           <p>
             <strong>Bloquées</strong> liste chaque connexion bloquée avec sa
             <strong>raison</strong> : la règle, la liste, le pays ou la protection DNS qui l’a
@@ -877,9 +908,9 @@
           </figure>
         </section>
 
-        <!-- 19 -->
+        <!-- 20 -->
         <section id="settings">
-          <h2><span class="num">19</span>Réglages</h2>
+          <h2><span class="num">20</span>Réglages</h2>
           <h3>Apparence et langue</h3>
           <p>
             Sombre (noir et orange, par défaut), clair (blanc et orange) ou selon le système.
@@ -926,9 +957,9 @@
           </figure>
         </section>
 
-        <!-- 20 -->
+        <!-- 21 -->
         <section id="privacy">
-          <h2><span class="num">20</span>Confidentialité et limites</h2>
+          <h2><span class="num">21</span>Confidentialité et limites</h2>
           <h3>Ce qui reste sur votre Mac</h3>
           <ul>
             <li>Les connexions, l’historique, les règles, les anomalies et les rapports.</li>
@@ -949,9 +980,9 @@
           </ul>
         </section>
 
-        <!-- 21 -->
+        <!-- 22 -->
         <section id="trouble">
-          <h2><span class="num">21</span>Dépannage</h2>
+          <h2><span class="num">22</span>Dépannage</h2>
           <h3>« Extension non connectée »</h3>
           <p>
             Vérifiez que DarkSlayer Gate est activé dans
