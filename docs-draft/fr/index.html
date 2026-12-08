@@ -769,6 +769,20 @@
             Dans les deux cas, les noms locaux (box, imprimante, .local) passent par le DNS du
             réseau.
           </p>
+          <p>
+            Le service par défaut est <strong>Cloudflare (anti-malware)</strong>, qui bloque les
+            domaines malveillants connus. <strong>Quad9 n’est pas disponible en France</strong> :
+            depuis le 24 novembre 2026, il refuse toutes les requêtes venant de France, à la suite
+            d’une décision de justice. Quad9 ne publie pas de liste des pays pris en charge ; il est
+            ouvert partout ailleurs, mais il repère la France par l’adresse IP, et peut donc aussi
+            refuser près de la frontière ou derrière un VPN qui sort en France. L’app affiche cet
+            avertissement quand Quad9 est choisi.
+          </p>
+          <p>
+            Si, pendant une minute, plus de 60&nbsp;% des requêtes restent sans réponse utilisable,
+            DarkSlayer Gate coupe le DNS chiffré pour que le Mac garde Internet, et vous prévient
+            (en mode strict, il prévient seulement).
+          </p>
 
           <h3>Bloquer le DNS qui contourne le Mac</h3>
           <p>

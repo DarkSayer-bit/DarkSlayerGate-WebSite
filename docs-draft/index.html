@@ -748,6 +748,19 @@
           <p>
             Either way, local names (router, printer, .local) go through the network’s DNS.
           </p>
+          <p>
+            The default service is <strong>Cloudflare (anti-malware)</strong>, which blocks known
+            malicious domains. <strong>Quad9 is not available in France</strong>: since November 24,
+            2026 it refuses every query coming from France, following a court ruling. Quad9
+            publishes no list of supported countries; it is open everywhere else, but it detects
+            France by IP address, so it may also refuse near the border or behind a VPN that exits
+            in France. The app shows this warning when Quad9 is selected.
+          </p>
+          <p>
+            If, for one minute, more than 60&nbsp;% of queries get no usable answer, DarkSlayer Gate
+            turns encrypted DNS off so the Mac keeps its Internet access, and tells you (in strict
+            mode it only warns you).
+          </p>
 
           <h3>Block DNS that bypasses the Mac</h3>
           <p>
