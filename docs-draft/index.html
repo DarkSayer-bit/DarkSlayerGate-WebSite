@@ -38,18 +38,19 @@
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. AI security</a></li>
           <li><a href="#downloads">15. Download scanning</a></li>
+          <li><a href="#postquantum">16. Post-Quantum</a></li>
         </ol>
         <h2>Control</h2>
         <ol>
-          <li><a href="#protection">16. Protection</a></li>
-          <li><a href="#rules">17. Rules</a></li>
-          <li><a href="#blocked">18. Blocked and History</a></li>
-          <li><a href="#settings">19. Settings</a></li>
+          <li><a href="#protection">17. Protection</a></li>
+          <li><a href="#rules">18. Rules</a></li>
+          <li><a href="#blocked">19. Blocked and History</a></li>
+          <li><a href="#settings">20. Settings</a></li>
         </ol>
         <h2>Reference</h2>
         <ol>
-          <li><a href="#privacy">20. Privacy and limits</a></li>
-          <li><a href="#trouble">21. Troubleshooting</a></li>
+          <li><a href="#privacy">21. Privacy and limits</a></li>
+          <li><a href="#trouble">22. Troubleshooting</a></li>
         </ol>
       </nav>
 
@@ -170,6 +171,19 @@
             History, Blocked and Rules. Other apps that use WebKit (Mail, App Store…) are
             grouped under the same name, because macOS does not say which one made the request.
           </p>
+          <h3>Built-in help</h3>
+          <p>
+            The app has its own help, in English and French (it follows the app’s language), and it
+            works without an Internet connection. Open it from <strong>Help › DarkSlayer Gate
+            Help</strong> (⌘?), from <strong>Settings › Help</strong>, from the menu bar panel, or
+            with the <strong>?</strong> button of the Filtering card: that button opens the help of
+            the page you are on. Search every page with ⌘F, go back and forward with ⌘[ and ⌘],
+            and click a screenshot to enlarge it.
+          </p>
+          <figure>
+            <img src="img/help-window.jpg" width="1040" height="740" loading="lazy" alt="The built-in help window: contents on the left, search at the top, welcome page." />
+            <figcaption>The built-in help window.</figcaption>
+          </figure>
         </section>
 
         <!-- 4 -->
@@ -264,6 +278,15 @@
             Apps and domains that contacted the network <strong>for the first time</strong>, on the
             date of their first connection. Switch between Today, 7 days, 30 days and All.
             Right-click or use the <strong>⋯</strong> button on a row to act on it.
+          </p>
+          <p>
+            A <strong>click on a row</strong> opens a pop-up window next to it. For an app: its
+            first connection, location or identifier, the rule for the whole app and how many
+            domains it was the first to reach. For a domain: its first connection, the app that
+            contacted it first, its main domain, the blocklist it appears in, each reputation
+            label with its meaning, and the signs found in the name. The actions below are the
+            same as in the right-click menu; the window closes after an action, with ✕, Esc or a
+            click elsewhere.
           </p>
           <figure>
             <img src="img/whats-new.jpg" width="682" height="252" loading="lazy" alt="What's new page listing new apps and new domains of the day." />
@@ -460,8 +483,8 @@
             click it. When there is nothing to handle, the summary says so.
           </p>
           <figure>
-            <img src="img/ai-summary-fr.jpg" width="1356" height="363" loading="lazy" alt="AI security page: summary with a score of 73 out of 100, two points to handle, tabs and the Services list." />
-            <figcaption>Summary, score and the Services tab (French interface, test data).</figcaption>
+            <img src="img/ai-summary-en.jpg" width="1280" height="804" loading="lazy" alt="AI security page: summary with a score of 73 out of 100, two points to handle, tabs and the Services list." />
+            <figcaption>Summary, score and the Services tab (test data).</figcaption>
           </figure>
           <p>
             The page is then split into five tabs: <strong>Services</strong>,
@@ -511,8 +534,8 @@
             <strong>hour by hour</strong> and lets you allow or block a site for that agent.
           </p>
           <figure>
-            <img src="img/ai-agents-fr.jpg" width="1356" height="448" loading="lazy" alt="Agents tab: Claude Code unfolded with its hour-by-hour send chart, its sites labelled AI or telemetry, and the Confine, Leash and Budget buttons." />
-            <figcaption>The Agents tab: send chart, telemetry badge and the Confine, Leash and Budget menus (French interface).</figcaption>
+            <img src="img/ai-agents-en.jpg" width="1280" height="804" loading="lazy" alt="Agents tab: Claude Code unfolded with its hour-by-hour send chart, its sites labelled AI or telemetry, and the Confine, Leash and Budget buttons." />
+            <figcaption>The Agents tab, with the Confine, Leash and Budget menus of each agent.</figcaption>
           </figure>
           <ul>
             <li>
@@ -566,8 +589,8 @@
             <figcaption>Two test MCP servers and their risks (French interface).</figcaption>
           </figure>
           <figure>
-            <img src="img/ai-panel-fr.jpg" width="1356" height="278" loading="lazy" alt="Details and actions panel for an MCP server: client, type, command, file, risks explained, and actions." />
-            <figcaption>The details and actions panel, here for an MCP server (French interface).</figcaption>
+            <img src="img/ai-panel-en.jpg" width="1280" height="804" loading="lazy" alt="Details and actions panel for an MCP server: client, type, command, file, risks explained, and actions." />
+            <figcaption>The details and actions panel, here for Claude Code in the Services tab.</figcaption>
           </figure>
 
           <h3>Keys</h3>
@@ -582,8 +605,8 @@
             fingerprint remain. The search can be turned off in the Alerts tab.
           </p>
           <figure>
-            <img src="img/ai-keys-fr.jpg" width="1356" height="163" loading="lazy" alt="Keys tab: a test Anthropic key found in plain text, shown masked with its file and line." />
-            <figcaption>A (fake) key found in plain text, always masked (French interface).</figcaption>
+            <img src="img/ai-keys-en.jpg" width="1280" height="810" loading="lazy" alt="Keys tab: a test Anthropic key found in plain text, shown masked with its file and line." />
+            <figcaption>A (fake) key found in plain text, always masked.</figcaption>
           </figure>
 
           <h3>Alerts and AI report</h3>
@@ -655,8 +678,38 @@
         </section>
 
         <!-- 16 -->
+        <section id="postquantum">
+          <h2><span class="num">16</span>Post-Quantum</h2>
+          <p>
+            Someone who records your encrypted traffic today can keep it and decrypt it later, once a
+            large enough quantum computer exists (<em>“harvest now, decrypt later”</em>). What decides
+            it is the <strong>key exchange</strong> chosen at the start of each TLS connection. Classical
+            exchanges (X25519, P-256, RSA, Diffie-Hellman) will not resist; <strong>hybrid</strong>
+            exchanges such as <code>X25519MLKEM768</code>, which add <strong>ML-KEM</strong>
+            (the FIPS 203 post-quantum standard), do.
+          </p>
+          <p>
+            The <strong>Post-Quantum</strong> page lists every encrypted connection (TLS, and HTTP/3
+            when its option is on) as <strong>Ready</strong>, <strong>Vulnerable</strong> or
+            <strong>Undetermined</strong>, one row per app and destination, with the algorithms read
+            in the server’s first answer: TLS version, <strong>key exchange group</strong> and
+            <strong>cipher suite</strong>. Nothing is decrypted and no content is read.
+          </p>
+          <ul>
+            <li><strong>Summary cards</strong>: ready, vulnerable and undetermined connections, and the share that is ready. Click a card to filter.</li>
+            <li><strong>Detected algorithms</strong>: most frequent groups (green = post-quantum, yellow = classical), suites and versions.</li>
+            <li><strong>Details panel</strong>: the status in plain words, the group and its number (e.g. <code>0x11EC</code>), its family, the suite split into exchange, authentication, cipher and hash, and classical weaknesses (RSA without forward secrecy, CBC, RC4, 3DES, SHA-1).</li>
+          </ul>
+          <p>
+            TLS 1.2 never offers a post-quantum exchange, so it is always listed as vulnerable; its
+            curve is sent after the certificate and is not shown. The server certificate itself stays
+            classical everywhere, which does not endanger data already exchanged.
+          </p>
+        </section>
+
+        <!-- 17 -->
         <section id="protection">
-          <h2><span class="num">16</span>Protection</h2>
+          <h2><span class="num">17</span>Protection</h2>
           <p>All the global switches, on one page.</p>
           <figure>
             <img src="img/protection.jpg" width="857" height="746" loading="lazy" alt="Protection page." />
@@ -729,6 +782,39 @@
             it.
           </p>
 
+          <h3>Encrypt DNS</h3>
+          <p>
+            Optional (“Encrypt DNS (DNS over HTTPS)”). DarkSlayer Gate reads your DNS queries on
+            the Mac, then sends them encrypted to the service you choose. The DNS log and the
+            blocks keep working. The network and the Internet provider no longer see the names of
+            the sites you visit; the chosen service does, so pick one you trust.
+          </p>
+          <p>
+            The option <strong>“If the encrypted service does not answer, send nothing
+            unencrypted”</strong> decides what happens when the service is unreachable (outage,
+            hotel Wi-Fi portal):
+          </p>
+          <ul>
+            <li><strong>On</strong>: websites stop opening while the service does not answer, but no DNS query leaves unencrypted.</li>
+            <li><strong>Off</strong>: the network’s DNS takes over, unencrypted, so the Internet keeps working.</li>
+          </ul>
+          <p>
+            Either way, local names (router, printer, .local) go through the network’s DNS.
+          </p>
+          <p>
+            The default service is <strong>Cloudflare (anti-malware)</strong>, which blocks known
+            malicious domains. <strong>Quad9 is not available in France</strong>: since November 24,
+            2026 it refuses every query coming from France, following a court ruling. Quad9
+            publishes no list of supported countries; it is open everywhere else, but it detects
+            France by IP address, so it may also refuse near the border or behind a VPN that exits
+            in France. The app shows this warning when Quad9 is selected.
+          </p>
+          <p>
+            If, for one minute, more than 60&nbsp;% of queries get no usable answer, DarkSlayer Gate
+            turns encrypted DNS off so the Mac keeps its Internet access, and tells you (in strict
+            mode it only warns you).
+          </p>
+
           <h3>Block DNS that bypasses the Mac</h3>
           <p>
             Optional. Apps that query a DNS server directly (ports 53 and 853) or a known
@@ -740,9 +826,9 @@
           </figure>
         </section>
 
-        <!-- 17 -->
+        <!-- 18 -->
         <section id="rules">
-          <h2><span class="num">17</span>Rules</h2>
+          <h2><span class="num">18</span>Rules</h2>
           <p>
             All your rules, grouped by app, with the target, action, profile and expiry. Tick or
             untick a rule to turn it on or off. Select several rules to delete them at once.
@@ -792,17 +878,42 @@
           </figure>
         </section>
 
-        <!-- 18 -->
+        <!-- 19 -->
         <section id="blocked">
-          <h2><span class="num">18</span>Blocked and History</h2>
+          <h2><span class="num">19</span>Blocked and History</h2>
           <p>
             <strong>Blocked</strong> lists every blocked connection with its <strong>reason</strong>:
-            the rule, the list, the country or the DNS protection that stopped it. Identical lines
-            are grouped (×N).
+            the rule, the blocklist, the country, Block all, quiet mode, a schedule, AI paused, a
+            confined agent, an exceeded AI budget, DNS outside the system… Identical lines are
+            grouped (×N).
+          </p>
+          <p>
+            Above the list, the <strong>By reason</strong> summary counts the blocks of each
+            reason. Click a reason to see only its blocks; <strong>All reasons</strong> shows
+            everything again.
           </p>
           <figure>
-            <img src="img/blocked.jpg" width="1069" height="302" loading="lazy" alt="Blocked connections with reputation, country and reason." />
+            <img src="img/blocked-summary.jpg" width="1280" height="810" loading="lazy" alt="Blocked page with the By reason summary at the top: blocklist, rules, Block all, AI budget exceeded." />
+            <figcaption>Blocked, with the By reason summary.</figcaption>
           </figure>
+          <h3>Why is it blocked?</h3>
+          <p>
+            Click a blocked row: the panel on the right starts with a <strong>Why is it
+            blocked?</strong> card. It explains the cause in plain words (your rule, with its
+            creation and expiry dates; a blocklist; Block all; AI paused; an AI budget; a confined
+            or leashed agent; DNS outside the system; quiet mode or your policy for unknown
+            connections; your answer to an alert), says how many times the same reason blocked in
+            the last 24 hours, and offers the right action: <strong>Show the rule</strong>,
+            <strong>Open Protection</strong>, <strong>Stop “Block all”</strong>, <strong>Lift the
+            block until midnight</strong>, <strong>Open AI Security</strong> or <strong>Allow …
+            for 1 h</strong>. Blocks recorded before this feature may say “Reason not recorded”;
+            a block whose rule was deleted since says “Deleted rule”.
+          </p>
+          <figure>
+            <img src="img/blocked-why.jpg" width="1280" height="810" loading="lazy" alt="History with a blocked Weather connection selected: the Why is it blocked? card names the whole-app rule, its creation date and a Show the rule link." />
+            <figcaption>The Why is it blocked? card, at the top of the details panel.</figcaption>
+          </figure>
+          <h3>History</h3>
           <p>
             <strong>History</strong> keeps every connection for 90 days, with filters by period,
             app, country, state, port, night-time and unencrypted connections, and a search field.
@@ -818,9 +929,9 @@
           </figure>
         </section>
 
-        <!-- 19 -->
+        <!-- 20 -->
         <section id="settings">
-          <h2><span class="num">19</span>Settings</h2>
+          <h2><span class="num">20</span>Settings</h2>
           <h3>Appearance and language</h3>
           <p>
             Dark (black and orange, default), light (white and orange) or follow the system.
@@ -866,9 +977,9 @@
           </figure>
         </section>
 
-        <!-- 20 -->
+        <!-- 21 -->
         <section id="privacy">
-          <h2><span class="num">20</span>Privacy and limits</h2>
+          <h2><span class="num">21</span>Privacy and limits</h2>
           <h3>What stays on your Mac</h3>
           <ul>
             <li>Connections, history, rules, anomalies and reports.</li>
@@ -878,6 +989,7 @@
           <ul>
             <li>Downloading the blocklists you turned on, from their public sources.</li>
             <li>The MalwareBazaar hash lookup, only if you turn it on.</li>
+            <li>Your DNS queries, sent encrypted to the service you chose, only if you turn on <a href="#protection">Encrypt DNS</a>.</li>
           </ul>
           <h3>Known limits</h3>
           <ul>
@@ -885,13 +997,13 @@
             <li>Country location can be wrong for CDNs and VPNs.</li>
             <li>Encryption detection reads only the start of the connection, and covers TLS 1.3 post-quantum over TCP; QUIC is optional.</li>
             <li>Some apps only appear with an IP address in the DNS log.</li>
-            <li>Encrypted DNS settings set by another app cannot run at the same time as the filter on macOS.</li>
+            <li>Encrypted DNS settings set by another app cannot run at the same time as the filter on macOS: use DarkSlayer Gate’s own “Encrypt DNS” option (see <a href="#protection">Protection</a>).</li>
           </ul>
         </section>
 
-        <!-- 21 -->
+        <!-- 22 -->
         <section id="trouble">
-          <h2><span class="num">21</span>Troubleshooting</h2>
+          <h2><span class="num">22</span>Troubleshooting</h2>
           <h3>“Extension not connected”</h3>
           <p>
             Check that DarkSlayer Gate is on in
@@ -902,7 +1014,8 @@
           </p>
           <h3>A site or app stopped working</h3>
           <p>
-            Open <strong>Blocked</strong>, search for the app or domain and read the reason. Remove
+            Open <strong>Blocked</strong>, search for the app or domain and click the row: the
+            <strong>Why is it blocked?</strong> card names the cause and the action to take. Remove
             or change the matching rule, turn off the list in Protection, or add an
             <strong>Allow</strong> rule for that precise domain.
           </p>

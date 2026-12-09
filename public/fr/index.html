@@ -168,7 +168,11 @@
                 pas seulement au navigateur.
               </p>
               <ul class="checks">
-                <li>Chaque connexion bloquée indique sa raison : liste, règle, pays…</li>
+                <li>
+                  Chaque blocage s’explique : une carte « Pourquoi c’est bloqué ? » cite la règle,
+                  la liste ou le réglage, avec l’action pour lever le blocage, et un résumé compte
+                  les blocages par raison.
+                </li>
                 <li>
                   Réputation des domaines : publicité, traqueur, domaine enregistré il y a moins
                   de 7 jours, liste noire.
@@ -315,6 +319,20 @@
               </p>
             </article>
             <article class="card">
+              <h3>Post Quantique</h3>
+              <p>
+                Une page dédiée range vos connexions chiffrées entre prêtes pour le post-quantique
+                et encore vulnérables, avec l’échange de clés et le chiffrement de chaque serveur.
+              </p>
+            </article>
+            <article class="card">
+              <h3>DNS chiffré</h3>
+              <p>
+                En option, vos requêtes DNS quittent le Mac chiffrées (DNS sur HTTPS), et le journal
+                DNS comme les blocages continuent de marcher. Cloudflare anti-malware par défaut.
+              </p>
+            </article>
+            <article class="card">
               <h3>Journal DNS</h3>
               <p>
                 Les noms de domaine demandés par chaque app, avec leur réputation, pour
@@ -340,6 +358,20 @@
               <p>
                 Thème noir et orange, ou blanc et orange. Interface en français ou en anglais
                 américain, avec une aide au premier lancement.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Aide intégrée</h3>
+              <p>
+                Une aide complète en français et en anglais, dans l’app et sans connexion, avec
+                recherche et copies d’écran. Le bouton ? ouvre la page où vous êtes.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Nouveautés</h3>
+              <p>
+                Les apps et domaines vus pour la première fois sur votre Mac. Un clic sur une ligne
+                montre d’où ils viennent, leur réputation et quoi faire.
               </p>
             </article>
           </div>
@@ -502,6 +534,7 @@
                 <li>Analyse vos connexions sur votre Mac, et nulle part ailleurs.</li>
                 <li>Géolocalise les adresses IP avec une base embarquée, hors ligne.</li>
                 <li>Télécharge les listes de blocage que vous activez, comme un navigateur télécharge une page.</li>
+                <li>Si vous activez le DNS chiffré, envoie vos requêtes DNS, chiffrées, au service que vous choisissez.</li>
                 <li>Range ses rapports et exports dans vos dossiers, sous votre contrôle.</li>
               </ul>
             </div>
@@ -599,6 +632,16 @@
               Oui. La localisation se fait avec une base d’adresses IP embarquée. Elle n’est pas
               parfaite : un serveur peut être mal localisé (réseaux de diffusion, VPN), c’est
               pourquoi vous pouvez autoriser un domaine précis malgré le blocage du pays.
+            </p>
+          </details>
+          <details>
+            <summary>Peut-il chiffrer mon DNS ?</summary>
+            <p>
+              Oui, en option : DarkSlayer Gate lit vos requêtes DNS sur le Mac, puis les envoie
+              chiffrées (DNS sur HTTPS). Le service par défaut est Cloudflare anti-malware. Quad9
+              est aussi proposé, mais il refuse les requêtes venant de France depuis le
+              24 novembre 2026. Vous choisissez ce qui se passe si le service ne répond plus :
+              attendre, ou repasser par le DNS du réseau pour garder Internet.
             </p>
           </details>
           <details>

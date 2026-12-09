@@ -37,18 +37,19 @@
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. Sécurité IA</a></li>
           <li><a href="#downloads">15. Analyse des téléchargements</a></li>
+          <li><a href="#postquantum">16. Post Quantique</a></li>
         </ol>
         <h2>Contrôle</h2>
         <ol>
-          <li><a href="#protection">16. Protection</a></li>
-          <li><a href="#rules">17. Règles</a></li>
-          <li><a href="#blocked">18. Bloquées et Historique</a></li>
-          <li><a href="#settings">19. Réglages</a></li>
+          <li><a href="#protection">17. Protection</a></li>
+          <li><a href="#rules">18. Règles</a></li>
+          <li><a href="#blocked">19. Bloquées et Historique</a></li>
+          <li><a href="#settings">20. Réglages</a></li>
         </ol>
         <h2>Référence</h2>
         <ol>
-          <li><a href="#privacy">20. Confidentialité et limites</a></li>
-          <li><a href="#trouble">21. Dépannage</a></li>
+          <li><a href="#privacy">21. Confidentialité et limites</a></li>
+          <li><a href="#trouble">22. Dépannage</a></li>
         </ol>
       </nav>
 
@@ -170,6 +171,20 @@
             apps qui utilisent WebKit (Mail, App Store…) sont regroupées sous ce même nom, car
             macOS ne dit pas laquelle a fait la demande.
           </p>
+          <h3>Aide intégrée</h3>
+          <p>
+            L’app a sa propre aide, en français et en anglais (elle suit la langue de l’app), qui
+            fonctionne sans connexion à Internet. Ouvrez-la depuis <strong>Aide › Aide de
+            DarkSlayer Gate</strong> (⌘?), depuis <strong>Réglages › Aide</strong>, depuis le
+            panneau de la barre des menus, ou avec le bouton <strong>?</strong> de la carte
+            Filtrage : ce bouton ouvre l’aide de la page où vous êtes. Cherchez dans toutes les
+            pages avec ⌘F, revenez en arrière ou avancez avec ⌘[ et ⌘], et cliquez sur une copie
+            d’écran pour l’agrandir.
+          </p>
+          <figure>
+            <img src="../img/help-window.jpg" width="1040" height="740" loading="lazy" alt="La fenêtre d’aide intégrée : sommaire à gauche, recherche en haut, page d’accueil." />
+            <figcaption>La fenêtre d’aide (ici en anglais).</figcaption>
+          </figure>
         </section>
 
         <!-- 4 -->
@@ -267,6 +282,15 @@
             Les apps et domaines qui ont contacté le réseau <strong>pour la première fois</strong>,
             à la date de leur première connexion. Choisissez Aujourd’hui, 7 jours, 30 jours ou
             Tout. Clic droit ou bouton <strong>⋯</strong> sur une ligne pour agir dessus.
+          </p>
+          <p>
+            Un <strong>clic sur une ligne</strong> ouvre une fenêtre contextuelle à côté. Pour une
+            app : sa première connexion, son emplacement ou son identifiant, la règle pour toute
+            l’app et le nombre de domaines qu’elle a été la première à joindre. Pour un domaine :
+            sa première connexion, l’app qui l’a contacté en premier, son domaine principal, la
+            liste de blocage où il figure, chaque étiquette de réputation avec sa signification,
+            et les signes relevés dans le nom. Les actions en dessous sont celles du clic droit ;
+            la fenêtre se ferme après une action, avec ✕, Échap ou un clic ailleurs.
           </p>
           <figure>
             <img src="../img/whats-new.jpg" width="682" height="252" loading="lazy" alt="Page Nouveautés listant les nouvelles apps et les nouveaux domaines du jour." />
@@ -672,8 +696,38 @@
         </section>
 
         <!-- 16 -->
+        <section id="postquantum">
+          <h2><span class="num">16</span>Post Quantique</h2>
+          <p>
+            Quelqu’un qui enregistre aujourd’hui votre trafic chiffré peut le garder et le déchiffrer
+            plus tard, quand un ordinateur quantique assez puissant existera (« <em>enregistrer maintenant,
+            déchiffrer plus tard</em> »). Tout dépend de l’<strong>échange de clés</strong> choisi au début
+            de chaque connexion TLS. Les échanges classiques (X25519, P-256, RSA, Diffie-Hellman) n’y
+            résisteront pas ; les échanges <strong>hybrides</strong> comme <code>X25519MLKEM768</code>,
+            qui ajoutent <strong>ML-KEM</strong> (la norme post-quantique FIPS 203), si.
+          </p>
+          <p>
+            La page <strong>Post Quantique</strong> classe chaque connexion chiffrée (TLS, et HTTP/3 quand
+            son option est activée) en <strong>Prête</strong>, <strong>Vulnérable</strong> ou
+            <strong>Indéterminée</strong>, une ligne par app et destination, avec les algorithmes lus dans
+            la première réponse du serveur : version de TLS, <strong>groupe d’échange de clés</strong> et
+            <strong>suite de chiffrement</strong>. Rien n’est déchiffré, aucun contenu n’est lu.
+          </p>
+          <ul>
+            <li><strong>Cartes de résumé</strong> : connexions prêtes, vulnérables et indéterminées, et part des prêtes. Cliquez sur une carte pour filtrer.</li>
+            <li><strong>Algorithmes détectés</strong> : groupes les plus fréquents (vert = post-quantique, jaune = classique), suites et versions.</li>
+            <li><strong>Panneau de détail</strong> : l’état expliqué en clair, le groupe et son numéro (par ex. <code>0x11EC</code>), sa famille, la suite décomposée en échange, authentification, chiffrement et hachage, et les faiblesses classiques (RSA sans confidentialité persistante, CBC, RC4, 3DES, SHA-1).</li>
+          </ul>
+          <p>
+            TLS 1.2 ne propose jamais d’échange post-quantique : il est toujours classé vulnérable ; sa
+            courbe est envoyée après le certificat et n’est pas affichée. Le certificat du serveur reste
+            classique partout, ce qui ne met pas en danger les données déjà échangées.
+          </p>
+        </section>
+
+        <!-- 17 -->
         <section id="protection">
-          <h2><span class="num">16</span>Protection</h2>
+          <h2><span class="num">17</span>Protection</h2>
           <p>Tous les interrupteurs globaux, sur une seule page.</p>
           <figure>
             <img src="../img/protection.jpg" width="857" height="746" loading="lazy" alt="Page Protection." />
@@ -748,6 +802,42 @@
             jour par l’app. Chaque blocage nomme la liste qui l’a causé.
           </p>
 
+          <h3>Chiffrer le DNS</h3>
+          <p>
+            Facultatif (« Chiffrer le DNS (DNS sur HTTPS) »). DarkSlayer Gate lit vos requêtes DNS
+            sur le Mac, puis les envoie chiffrées au service que vous choisissez. Le journal DNS et
+            les blocages continuent de fonctionner. Le réseau et le fournisseur d’accès ne voient
+            plus les noms des sites visités ; le service choisi, lui, les voit : prenez-en un de
+            confiance.
+          </p>
+          <p>
+            L’option <strong>« Si le service chiffré ne répond pas, ne rien envoyer en
+            clair »</strong> décide de ce qui se passe quand le service est injoignable (panne,
+            portail Wi-Fi d’hôtel) :
+          </p>
+          <ul>
+            <li><strong>Activée</strong> : les sites ne s’ouvrent plus tant que le service ne répond pas, mais aucune requête DNS ne part sans chiffrement.</li>
+            <li><strong>Désactivée</strong> : le DNS du réseau prend le relais, sans chiffrement, pour qu’Internet continue de marcher.</li>
+          </ul>
+          <p>
+            Dans les deux cas, les noms locaux (box, imprimante, .local) passent par le DNS du
+            réseau.
+          </p>
+          <p>
+            Le service par défaut est <strong>Cloudflare (anti-malware)</strong>, qui bloque les
+            domaines malveillants connus. <strong>Quad9 n’est pas disponible en France</strong> :
+            depuis le 24 novembre 2026, il refuse toutes les requêtes venant de France, à la suite
+            d’une décision de justice. Quad9 ne publie pas de liste des pays pris en charge ; il est
+            ouvert partout ailleurs, mais il repère la France par l’adresse IP, et peut donc aussi
+            refuser près de la frontière ou derrière un VPN qui sort en France. L’app affiche cet
+            avertissement quand Quad9 est choisi.
+          </p>
+          <p>
+            Si, pendant une minute, plus de 60&nbsp;% des requêtes restent sans réponse utilisable,
+            DarkSlayer Gate coupe le DNS chiffré pour que le Mac garde Internet, et vous prévient
+            (en mode strict, il prévient seulement).
+          </p>
+
           <h3>Bloquer le DNS qui contourne le Mac</h3>
           <p>
             Facultatif. Les apps qui interrogent directement un serveur DNS (ports 53 et 853) ou un
@@ -760,9 +850,9 @@
           </figure>
         </section>
 
-        <!-- 17 -->
+        <!-- 18 -->
         <section id="rules">
-          <h2><span class="num">17</span>Règles</h2>
+          <h2><span class="num">18</span>Règles</h2>
           <p>
             Toutes vos règles, regroupées par app, avec la cible, l’action, le profil et
             l’échéance. Cochez ou décochez une règle pour l’activer ou la désactiver.
@@ -813,17 +903,44 @@
           </figure>
         </section>
 
-        <!-- 18 -->
+        <!-- 19 -->
         <section id="blocked">
-          <h2><span class="num">18</span>Bloquées et Historique</h2>
+          <h2><span class="num">19</span>Bloquées et Historique</h2>
           <p>
             <strong>Bloquées</strong> liste chaque connexion bloquée avec sa
-            <strong>raison</strong> : la règle, la liste, le pays ou la protection DNS qui l’a
-            arrêtée. Les lignes identiques sont regroupées (×N).
+            <strong>raison</strong> : la règle, la liste de blocage, le pays, Tout bloquer, le mode
+            silencieux, un horaire, IA en pause, un agent confiné, un budget IA dépassé, le DNS
+            hors système… Les lignes identiques sont regroupées (×N).
+          </p>
+          <p>
+            Au-dessus de la liste, le résumé <strong>Par raison</strong> compte les blocages de
+            chaque raison. Cliquez sur une raison pour ne voir que ses blocages ;
+            <strong>Toutes les raisons</strong> réaffiche tout.
           </p>
           <figure>
-            <img src="../img/blocked.jpg" width="1069" height="302" loading="lazy" alt="Connexions bloquées avec réputation, pays et raison." />
+            <img src="../img/blocked-summary.jpg" width="1280" height="810" loading="lazy" alt="Page Bloquées avec le résumé Par raison en haut : liste de blocage, règles, Tout bloquer, budget IA dépassé." />
+            <figcaption>Bloquées, avec le résumé Par raison (ici en anglais).</figcaption>
           </figure>
+          <h3>Pourquoi c’est bloqué ?</h3>
+          <p>
+            Cliquez sur une ligne bloquée : le panneau de droite commence par une carte
+            <strong>Pourquoi c’est bloqué ?</strong>. Elle explique la cause en termes simples
+            (votre règle, avec ses dates de création et d’expiration ; une liste de blocage ; Tout
+            bloquer ; IA en pause ; un budget IA ; un agent confiné ou en laisse ; DNS hors
+            système ; le mode silencieux ou votre politique pour les connexions inconnues ; votre
+            réponse à une alerte), indique combien de fois la même raison a bloqué en 24 heures, et
+            propose l’action qui convient : <strong>Voir la règle</strong>, <strong>Ouvrir
+            Protection</strong>, <strong>Arrêter « Tout bloquer »</strong>, <strong>Lever le
+            blocage jusqu’à minuit</strong>, <strong>Ouvrir Sécurité IA</strong> ou
+            <strong>Autoriser … pendant 1 h</strong>. Les blocages enregistrés avant cette fonction
+            peuvent afficher « Raison non enregistrée » ; un blocage dont la règle a été supprimée
+            depuis affiche « Règle supprimée ».
+          </p>
+          <figure>
+            <img src="../img/blocked-why.jpg" width="1280" height="810" loading="lazy" alt="Historique avec une connexion Météo bloquée sélectionnée : la carte Pourquoi c’est bloqué ? cite la règle toute l’app, sa date de création et le lien Voir la règle." />
+            <figcaption>La carte Pourquoi c’est bloqué ?, en haut du panneau de détails (ici en anglais).</figcaption>
+          </figure>
+          <h3>Historique</h3>
           <p>
             <strong>Historique</strong> garde chaque connexion pendant 90 jours, avec des filtres
             par période, app, pays, état, port, nuit et connexions non chiffrées, et un champ de
@@ -841,9 +958,9 @@
           </figure>
         </section>
 
-        <!-- 19 -->
+        <!-- 20 -->
         <section id="settings">
-          <h2><span class="num">19</span>Réglages</h2>
+          <h2><span class="num">20</span>Réglages</h2>
           <h3>Apparence et langue</h3>
           <p>
             Sombre (noir et orange, par défaut), clair (blanc et orange) ou selon le système.
@@ -890,9 +1007,9 @@
           </figure>
         </section>
 
-        <!-- 20 -->
+        <!-- 21 -->
         <section id="privacy">
-          <h2><span class="num">20</span>Confidentialité et limites</h2>
+          <h2><span class="num">21</span>Confidentialité et limites</h2>
           <h3>Ce qui reste sur votre Mac</h3>
           <ul>
             <li>Les connexions, l’historique, les règles, les anomalies et les rapports.</li>
@@ -902,6 +1019,7 @@
           <ul>
             <li>Le téléchargement des listes de blocage que vous avez activées, depuis leurs sources publiques.</li>
             <li>La recherche d’empreinte sur MalwareBazaar, seulement si vous l’activez.</li>
+            <li>Vos requêtes DNS, envoyées chiffrées au service choisi, seulement si vous activez <a href="#protection">Chiffrer le DNS</a>.</li>
           </ul>
           <h3>Limites connues</h3>
           <ul>
@@ -909,13 +1027,13 @@
             <li>La localisation par pays peut être fausse pour les CDN et les VPN.</li>
             <li>La détection du chiffrement ne lit que le début de la connexion et couvre TLS 1.3 post-quantique sur TCP ; QUIC est en option.</li>
             <li>Certaines apps n’apparaissent qu’avec une adresse IP dans le journal DNS.</li>
-            <li>Un réglage de DNS chiffré posé par une autre app ne peut pas fonctionner en même temps que le filtre sur macOS.</li>
+            <li>Un réglage de DNS chiffré posé par une autre app ne peut pas fonctionner en même temps que le filtre sur macOS : utilisez l’option « Chiffrer le DNS » de DarkSlayer Gate (voir <a href="#protection">Protection</a>).</li>
           </ul>
         </section>
 
-        <!-- 21 -->
+        <!-- 22 -->
         <section id="trouble">
-          <h2><span class="num">21</span>Dépannage</h2>
+          <h2><span class="num">22</span>Dépannage</h2>
           <h3>« Extension non connectée »</h3>
           <p>
             Vérifiez que DarkSlayer Gate est activé dans
@@ -926,7 +1044,8 @@
           </p>
           <h3>Un site ou une app ne fonctionne plus</h3>
           <p>
-            Ouvrez <strong>Bloquées</strong>, cherchez l’app ou le domaine et lisez la raison.
+            Ouvrez <strong>Bloquées</strong>, cherchez l’app ou le domaine et cliquez sur la ligne :
+            la carte <strong>Pourquoi c’est bloqué ?</strong> donne la cause et l’action à faire.
             Supprimez ou modifiez la règle en cause, désactivez la liste dans Protection, ou
             ajoutez une règle <strong>Autoriser</strong> pour ce domaine précis.
           </p>
