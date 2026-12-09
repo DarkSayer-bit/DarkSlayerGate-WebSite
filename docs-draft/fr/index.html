@@ -36,7 +36,7 @@
           <li><a href="#dns">12. Journal DNS</a></li>
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. Sécurité IA</a></li>
-          <li><a href="#downloads">15. Analyse des téléchargements</a></li>
+          <li><a href="#downloads">15. Protection des téléchargements</a></li>
           <li><a href="#postquantum">16. Post Quantique</a></li>
         </ol>
         <h2>Contrôle</h2>
@@ -140,7 +140,7 @@
           <ul>
             <li>
               <strong>Surveillance</strong> : Connexions en direct, Applications, Nouveautés,
-              Chronologie, Apps suspectes, Téléchargements, Sécurité IA, Carte du monde, Graphe des
+              Chronologie, Apps suspectes, Protection des téléchargements, Sécurité IA, Carte du monde, Graphe des
               liens, Statistiques, Journal DNS, Anomalies.
             </li>
             <li><strong>Contrôle</strong> : Protection, Règles, Bloquées, Historique, Réglages.</li>
@@ -663,13 +663,16 @@
 
         <!-- 15 -->
         <section id="downloads">
-          <h2><span class="num">15</span>Analyse des téléchargements</h2>
+          <h2><span class="num">15</span>Protection des téléchargements</h2>
           <p>
             Désactivée par défaut. Une fois activée, chaque fichier qui finit de se télécharger
             dans votre dossier Téléchargements est vérifié : signature et verdict de Gatekeeper
             (apps, installeurs, images disque), provenance, et analyse par le moteur
             <strong>YARA-X</strong> avec les <strong>règles XProtect d’Apple</strong> (lues dans
-            macOS, elles suivent donc les mises à jour d’Apple) et vos propres règles.
+            macOS, elles suivent donc les mises à jour d’Apple) et vos propres règles. La page
+            s’appelait Téléchargements dans les versions précédentes. <strong>Analyser un
+            fichier…</strong> vérifie le fichier ou l’app de votre choix, même quand l’analyse
+            automatique est désactivée.
           </p>
           <figure>
             <img src="../img/downloads.jpg" width="850" height="134" loading="lazy" alt="Réglages de l’analyse des téléchargements avec les versions du moteur YARA-X et des règles XProtect." />
@@ -800,6 +803,17 @@
             Bloque les serveurs situés dans un pays, grâce à une base d’adresses IP intégrée à
             l’app (DB-IP) : aucune recherche en ligne. Un serveur peut être mal situé (CDN, VPN) :
             une règle <strong>Autoriser</strong> sur un domaine précis l’emporte toujours.
+          </p>
+
+          <h3>Protection des téléchargements</h3>
+          <p>
+            Une carte qui résume la page <a href="#downloads">Protection des téléchargements</a>,
+            pour avoir toutes les protections sur une seule page : le même interrupteur que
+            <strong>Analyser les téléchargements</strong> (avec un avertissement si macOS n’a pas
+            donné l’accès au dossier Téléchargements), l’état du moteur YARA-X, les compteurs
+            <strong>Fichiers analysés</strong>, <strong>Dangereux</strong> et <strong>En
+            quarantaine</strong>, la recherche facultative dans MalwareBazaar,
+            <strong>Analyser un fichier…</strong> et <strong>Voir les fichiers analysés</strong>.
           </p>
 
           <h3>Listes de blocage</h3>
