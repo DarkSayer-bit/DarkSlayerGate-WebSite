@@ -37,7 +37,7 @@
           <li><a href="#dns">12. DNS log</a></li>
           <li><a href="#anomalies">13. Anomalies</a></li>
           <li><a href="#ai">14. AI security</a></li>
-          <li><a href="#downloads">15. Download scanning</a></li>
+          <li><a href="#downloads">15. Download protection</a></li>
           <li><a href="#postquantum">16. Post-Quantum</a></li>
         </ol>
         <h2>Control</h2>
@@ -141,7 +141,7 @@
           <ul>
             <li>
               <strong>Monitoring</strong>: Live connections, Applications, What’s new, Timeline,
-              Suspicious apps, Downloads, AI security, World map, Link graph, Statistics, DNS log,
+              Suspicious apps, Download protection, AI security, World map, Link graph, Statistics, DNS log,
               Anomalies.
             </li>
             <li><strong>Control</strong>: Protection, Rules, Blocked, History, Settings.</li>
@@ -646,13 +646,15 @@
 
         <!-- 15 -->
         <section id="downloads">
-          <h2><span class="num">15</span>Download scanning</h2>
+          <h2><span class="num">15</span>Download protection</h2>
           <p>
             Off by default. When on, every file that finishes downloading into your Downloads
             folder is checked: signature and Gatekeeper verdict (apps, installers, disk images),
             where it came from, and a scan with the <strong>YARA-X</strong> engine using
             <strong>Apple’s XProtect rules</strong> (read from macOS, so they follow Apple’s
-            updates) and your own rules.
+            updates) and your own rules. The page was called Downloads in earlier builds.
+            <strong>Scan a file…</strong> checks any file or app you pick, even with automatic
+            scanning off.
           </p>
           <figure>
             <img src="img/downloads.jpg" width="850" height="134" loading="lazy" alt="Download scanning settings showing the YARA-X engine and XProtect rule versions." />
@@ -780,6 +782,16 @@
             Blocks servers located in a country, using an IP address database built into the app
             (DB-IP): no network lookup. A server can be misplaced (CDN, VPN), so an
             <strong>Allow</strong> rule on a precise domain always wins.
+          </p>
+
+          <h3>Download protection</h3>
+          <p>
+            A summary card of the <a href="#downloads">Download protection</a> page, so every
+            protection is on one page: the same switch as <strong>Scan downloads</strong> (with a
+            warning if macOS has not given access to the Downloads folder), the state of the
+            YARA-X engine, the <strong>Files scanned</strong>, <strong>Dangerous</strong> and
+            <strong>Quarantined</strong> counters, the optional MalwareBazaar lookup,
+            <strong>Scan a file…</strong> and <strong>See scanned files</strong>.
           </p>
 
           <h3>Blocklists</h3>
