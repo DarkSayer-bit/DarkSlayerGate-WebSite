@@ -24,28 +24,58 @@ function setupLightbox() {
   if (!(dialog instanceof HTMLDialogElement)) return;
   const big = dialog.querySelector("img");
   const close = dialog.querySelector(".lightbox-close");
+  const shots = Array.from(document.querySelectorAll("img.zoomable"));
+  let current = -1;
 
-  document.querySelectorAll("img.zoomable").forEach((img) => {
+  // Agrandit la capture pour remplir l'écran (jusqu'à 1,6 fois sa taille réelle)
+  const fit = () => {
+    if (!big.naturalWidth) return;
+    const scale = Math.min(
+      (window.innerWidth * 0.94) / big.naturalWidth,
+      (window.innerHeight * 0.9) / big.naturalHeight,
+      1.6,
+    );
+    big.style.width = `${Math.round(big.naturalWidth * scale)}px`;
+    big.style.height = `${Math.round(big.naturalHeight * scale)}px`;
+  };
+
+  const show = (index) => {
+    current = (index + shots.length) % shots.length;
+    const img = shots[current];
+    big.style.width = "";
+    big.style.height = "";
+    // Version pleine fenêtre si elle existe, sinon la capture elle-même
+    big.src = img.dataset.full || img.currentSrc || img.src;
+    big.alt = img.alt;
+    if (!dialog.open) dialog.showModal();
+    if (big.complete) fit();
+  };
+
+  big.addEventListener("load", fit);
+  window.addEventListener("resize", () => dialog.open && fit());
+
+  shots.forEach((img, index) => {
     img.setAttribute("tabindex", "0");
     img.setAttribute("role", "button");
-    const open = () => {
-      big.src = img.currentSrc || img.src;
-      big.alt = img.alt;
-      dialog.showModal();
-    };
-    img.addEventListener("click", open);
+    img.addEventListener("click", () => show(index));
     img.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        open();
+        show(index);
       }
     });
   });
 
+  // Flèches gauche/droite : capture précédente/suivante
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") show(current + 1);
+    if (event.key === "ArrowLeft") show(current - 1);
+  });
+
   close?.addEventListener("click", () => dialog.close());
-  // Un clic en dehors de l'image ferme la visionneuse
+  // Un clic sur l'image ou en dehors ferme la visionneuse
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog || event.target === big) dialog.close();
   });
 }
 
