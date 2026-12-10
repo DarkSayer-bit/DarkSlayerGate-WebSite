@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>DarkSlayer Gate · User guide (draft)</title>
+    <link rel="icon" type="image/png" href="img/favicon-64.png" />
+    <link rel="stylesheet" href="doc.css" />
+  </head>
+  <body>
+    <div class="draft">Draft · not published · screenshots from a preview build, some in French · <a href="fr/index.html" hreflang="fr" lang="fr">Version française</a></div>
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <div class="brand">
+          <img src="img/favicon-64.png" alt="" width="28" height="28" />
+          <span>DarkSlayer <strong>Gate</strong></span>
+        </div>
+        <p class="sub">User guide</p>
+
+        <h2>Getting started</h2>
+        <ol>
+          <li><a href="#intro">1. What DarkSlayer Gate does</a></li>
+          <li><a href="#install">2. Installation and first launch</a></li>
+          <li><a href="#tour">3. The window at a glance</a></li>
+        </ol>
+        <h2>Monitoring</h2>
+        <ol>
+          <li><a href="#live">4. Live connections</a></li>
+          <li><a href="#alerts">5. Connection alerts</a></li>
+          <li><a href="#apps">6. Applications</a></li>
+          <li><a href="#new">7. What’s new</a></li>
+          <li><a href="#timeline">8. Timeline</a></li>
+          <li><a href="#suspicious">9. Suspicious apps</a></li>
+          <li><a href="#map">10. World map and link graph</a></li>
+          <li><a href="#stats">11. Statistics and reports</a></li>
+          <li><a href="#dns">12. DNS log</a></li>
+          <li><a href="#anomalies">13. Anomalies</a></li>
+          <li><a href="#ai">14. AI security</a></li>
+          <li><a href="#downloads">15. Download protection</a></li>
+          <li><a href="#postquantum">16. Post-Quantum</a></li>
+        </ol>
+        <h2>Control</h2>
+        <ol>
+          <li><a href="#protection">17. Protection</a></li>
+          <li><a href="#rules">18. Rules</a></li>
+          <li><a href="#blocked">19. Blocked and History</a></li>
+          <li><a href="#settings">20. Settings</a></li>
+        </ol>
+        <h2>Reference</h2>
+        <ol>
+          <li><a href="#privacy">21. Privacy and limits</a></li>
+          <li><a href="#trouble">22. Troubleshooting</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <h1>DarkSlayer Gate <span>user guide</span></h1>
+        <p class="lede">
+          Everything you need to see, understand and control the network connections of your Mac,
+          page by page.
+        </p>
+
+        <!-- 1 -->
+        <section id="intro">
+          <h2><span class="num">1</span>What DarkSlayer Gate does</h2>
+          <p>
+            DarkSlayer Gate is an <strong>outgoing</strong> firewall for macOS. It watches every
+            connection your apps open towards the Internet or your local network, shows it in real
+            time, and lets you allow or block it with rules.
+          </p>
+          <p>It is made of two parts:</p>
+          <ul>
+            <li>
+              <strong>The app</strong> (the window and the menu bar icon), where you look at
+              connections and set your rules.
+            </li>
+            <li>
+              <strong>The network extension</strong>, a system component that macOS asks about
+              every new connection. It applies your rules even when the window is closed.
+            </li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Requirement</th><th>Details</th></tr>
+              <tr><td>System</td><td>macOS 14 Sonoma or later</td></tr>
+              <tr><td>Languages</td><td>English (US) and French, switchable in Settings</td></tr>
+              <tr><td>Account</td><td>None. No sign-in, no cloud.</td></tr>
+              <tr><td>Status</td><td>Preview. Not yet signed and notarized by Apple, so not yet distributed.</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="install">
+          <h2><span class="num">2</span>Installation and first launch</h2>
+          <p>
+            On first launch, a short guide walks you through the two approvals macOS requires.
+            You can leave it with <strong>Skip guide</strong> and reopen it later from
+            <span class="path">Settings › Help</span>.
+          </p>
+          <h3>Step 1 · Allow the network extension</h3>
+          <p>
+            Click <strong>Install the extension</strong>. macOS shows a “System Extension
+            Blocked” message. Open
+            <span class="path">System Settings › General › Login Items &amp; Extensions › Network Extensions</span>
+            and turn on DarkSlayer Gate. The guide shows a green tick once the extension is
+            installed.
+          </p>
+          <figure class="narrow">
+            <img src="img/onboarding-extension.jpg" width="804" height="730" loading="lazy" alt="First-launch guide, network extension step, with the extension installed." />
+            <figcaption>The network extension step of the first-launch guide.</figcaption>
+          </figure>
+          <h3>Step 2 · Turn on the filter</h3>
+          <p>
+            Click <strong>Turn on the filter</strong>. macOS asks whether “DarkSlayer Gate would
+            like to filter network content”: choose <strong>Allow</strong>. The filter then appears
+            in <span class="path">System Settings › Network › Filters</span>.
+          </p>
+          <figure class="narrow">
+            <img src="img/onboarding-filter.jpg" width="804" height="730" loading="lazy" alt="First-launch guide, filter step: filter active and connected to the app." />
+            <figcaption>“Filter active and connected to the app”: you are ready.</figcaption>
+          </figure>
+          <h3>Step 3 · You’re all set</h3>
+          <p>The last screen sums up the essentials and the keyboard shortcuts.</p>
+          <figure class="narrow">
+            <img src="img/onboarding-ready.jpg" width="804" height="730" loading="lazy" alt="Last step of the guide summarizing live connections, protection, anomalies and shortcuts." />
+          </figure>
+          <div class="tip">
+            <p>
+              Apple system services signed by Apple are recognized and allowed automatically, so
+              you are not asked about every macOS daemon.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section id="tour">
+          <h2><span class="num">3</span>The window at a glance</h2>
+          <p>The sidebar has two groups:</p>
+          <ul>
+            <li>
+              <strong>Monitoring</strong>: Live connections, Applications, What’s new, Timeline,
+              Suspicious apps, Download protection, AI security, World map, Link graph, Statistics, DNS log,
+              Anomalies.
+            </li>
+            <li><strong>Control</strong>: Protection, Rules, Blocked, History, Settings.</li>
+          </ul>
+          <p>
+            At the bottom, the <strong>Filtering</strong> card shows whether filtering is active
+            (switch) and which <strong>profile</strong> is in use (Home, Work, Public Wi-Fi…).
+            Counters next to the section names show, for example, the number of open connections,
+            new items or unread anomalies.
+          </p>
+          <h3>Narrow windows</h3>
+          <p>
+            When the window is narrower than a table, a <strong>horizontal scroll bar</strong>
+            stays visible at the bottom of the page: drag it, or swipe sideways on the trackpad,
+            to reach the right-hand columns (State, volumes…). The details panel on the right
+            stays in place.
+          </p>
+          <figure>
+            <img src="img/scrollbar-fr.jpg" width="761" height="571" loading="lazy" alt="Live connections in a narrow window with the horizontal scroll bar at the bottom." />
+            <figcaption>The scroll bar at the bottom of Live connections (French interface).</figcaption>
+          </figure>
+          <h3>How apps are named</h3>
+          <p>
+            DarkSlayer Gate shows the app you know rather than the hidden process doing the work.
+            Safari’s pages, for example, go through a macOS component called WebKit Networking:
+            it is shown as <strong>Safari (WebKit)</strong>, in live connections as well as in
+            History, Blocked and Rules. Other apps that use WebKit (Mail, App Store…) are
+            grouped under the same name, because macOS does not say which one made the request.
+          </p>
+          <h3>Built-in help</h3>
+          <p>
+            The app has its own help, in English and French (it follows the app’s language), and it
+            works without an Internet connection. Open it from <strong>Help › DarkSlayer Gate
+            Help</strong> (⌘?), from <strong>Settings › Help</strong>, from the menu bar panel, or
+            with the <strong>?</strong> button of the Filtering card: that button opens the help of
+            the page you are on. Search every page with ⌘F, go back and forward with ⌘[ and ⌘],
+            and click a screenshot to enlarge it.
+          </p>
+          <figure>
+            <img src="img/help-window.jpg" width="1040" height="740" loading="lazy" alt="The built-in help window: contents on the left, search at the top, welcome page." />
+            <figcaption>The built-in help window.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 4 -->
+        <section id="live">
+          <h2><span class="num">4</span>Live connections</h2>
+          <p>
+            Every open connection, grouped by app. Columns: application, destination (domain or
+            IP), reputation, country, port and protocol, data sent and received, activity
+            sparkline and state.
+          </p>
+          <figure>
+            <img src="img/live.jpg" width="689" height="626" loading="lazy" alt="Live connections list." />
+          </figure>
+          <ul>
+            <li>Filters at the top: <strong>All</strong>, <strong>Allowed</strong>, <strong>Blocked</strong>, <strong>New</strong>, plus a search field.</li>
+            <li>
+              Right-click a row to <strong>block</strong> it, for good or for 15 min, 1 h or
+              until the next restart. The same actions are in the inspector (below).
+            </li>
+            <li>A padlock shows the encryption used (see <a href="#stats">Statistics</a>).</li>
+          </ul>
+          <h3>The inspector</h3>
+          <p>Select a connection to open the side panel. It shows:</p>
+          <ul>
+            <li><strong>Connection</strong>: destination, address and port, country, encryption, direction, process, matching rule.</li>
+            <li>
+              <strong>Actions</strong>: block or allow this destination for the app, block the
+              whole domain (<em>*.example.com</em>) for all apps, block temporarily, block the
+              country, block every connection of the app, or copy the destination. These are the
+              same choices as the right-click menu, one click away.
+            </li>
+            <li>
+              <strong>App identity</strong>: signer, Apple Team ID, whether it is notarized,
+              version, install date, first time seen on the network and the program that launched
+              it. Buttons let you reveal it in Finder or copy its path.
+            </li>
+            <li><strong>Traffic</strong> over the last 5 minutes and today’s total.</li>
+            <li><strong>Servers contacted</strong> by the app.</li>
+            <li>
+              <strong>App rule</strong>: <em>Per domain</em> applies the rules of each domain;
+              <em>Allow</em> or <em>Block</em> applies to the whole app in the current profile.
+            </li>
+          </ul>
+          <figure class="narrow">
+            <img src="img/inspector.jpg" width="716" height="872" loading="lazy" alt="Inspector showing the identity of Claude Code, signed by Anthropic and notarized." />
+            <figcaption>The inspector, here for an app signed by an identified developer and notarized by Apple.</figcaption>
+          </figure>
+          <figure class="small">
+            <img src="img/actions-panel-fr.jpg" width="563" height="1568" loading="lazy" alt="Inspector for Safari (WebKit) with the Connection, Actions and App identity cards." />
+            <figcaption>The Actions card, here for Safari (WebKit), an Apple component (French interface).</figcaption>
+          </figure>
+        </section>
+
+        <!-- 5 -->
+        <section id="alerts">
+          <h2><span class="num">5</span>Connection alerts</h2>
+          <p>
+            When an app with no matching rule opens a new connection, DarkSlayer Gate shows an
+            alert with the app, the destination and its details. You choose:
+          </p>
+          <ul>
+            <li><strong>Apply to</strong>: this domain only, all its subdomains, or every connection of the app.</li>
+            <li><strong>Duration</strong>: once, or always (creates a rule).</li>
+            <li><strong>Profile</strong> the rule belongs to.</li>
+          </ul>
+          <div class="tip">
+            <p>
+              If you don’t answer within 30 seconds, the connection is <strong>blocked</strong> this
+              time, without creating a rule (reason “No answer” in History): an unknown program never
+              gets through on its own while you are away. The alert stays on screen as a reminder;
+              your answer applies to the next connections, and <strong>Later</strong> dismisses it
+              without deciding anything. If you allow “once” more than 10 seconds after the alert,
+              the app’s new attempt gets through for one minute, because many servers have already
+              closed the waiting connection. Quiet mode and Game mode stop alerts entirely (see
+              <a href="#protection">Protection</a>).
+            </p>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section id="apps">
+          <h2><span class="num">6</span>Applications</h2>
+          <p>
+            One line per app that used the network: connections, servers, traffic, a reputation
+            badge (Apple, To watch, Under analysis…) and three buttons to set the app’s rule at
+            once: <em>per domain</em>, <em>allow</em> or <em>block</em>.
+          </p>
+          <figure>
+            <img src="img/applications.jpg" width="1069" height="202" loading="lazy" alt="Applications list with curl blocked, netbiosd marked Apple and Claude Code under analysis." />
+          </figure>
+        </section>
+
+        <!-- 7 -->
+        <section id="new">
+          <h2><span class="num">7</span>What’s new</h2>
+          <p>
+            Apps and domains that contacted the network <strong>for the first time</strong>, on the
+            date of their first connection. Switch between Today, 7 days, 30 days and All.
+            Right-click or use the <strong>⋯</strong> button on a row to act on it.
+          </p>
+          <p>
+            A <strong>click on a row</strong> opens a pop-up window next to it. For an app: its
+            first connection, location or identifier, the rule for the whole app and how many
+            domains it was the first to reach. For a domain: its first connection, the app that
+            contacted it first, its main domain, the blocklist it appears in, each reputation
+            label with its meaning, and the signs found in the name. The actions below are the
+            same as in the right-click menu; the window closes after an action, with ✕, Esc or a
+            click elsewhere.
+          </p>
+          <figure>
+            <img src="img/whats-new.jpg" width="682" height="252" loading="lazy" alt="What's new page listing new apps and new domains of the day." />
+          </figure>
+          <figure class="small">
+            <img src="img/news-popover-domain-en.jpg" width="680" height="680" loading="lazy" alt="Detail pop-up for the domain cloudflare.net: first connection, first contacted by Safari, reputation, and the history, block and copy actions." />
+            <figcaption>Detail of a domain.</figcaption>
+          </figure>
+          <figure class="small">
+            <img src="img/news-popover-app-en.jpg" width="673" height="764" loading="lazy" alt="Detail pop-up for the app curl: first connection, identifier, rule for the whole app, 15 domains first reached, and its actions." />
+            <figcaption>Detail of an app.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 8 -->
+        <section id="timeline">
+          <h2><span class="num">8</span>Timeline</h2>
+          <p>
+            Volume per hour for today or the last 7 days, and a <strong>night activity</strong>
+            table (midnight to 6 AM) listing the apps that were active while you were probably
+            asleep: number of nights, connections, volume and last time seen.
+          </p>
+          <figure>
+            <img src="img/timeline.jpg" width="682" height="198" loading="lazy" alt="Night activity table over 7 days." />
+          </figure>
+        </section>
+
+        <!-- 9 -->
+        <section id="suspicious">
+          <h2><span class="num">9</span>Suspicious apps</h2>
+          <p>
+            Every two minutes, DarkSlayer Gate gives each app a score from several signals: missing
+            or untrusted signature, contacts with domains of bad reputation, very regular
+            “beacon-like” connections, and startup items (LaunchAgents, LaunchDaemons) created
+            during the last 7 days.
+          </p>
+          <ul>
+            <li><span class="pill green">below 30</span> nothing to report.</li>
+            <li><span class="pill yellow">30 to 60</span> worth a look.</li>
+            <li><span class="pill red">61 and above</span> suspicious.</li>
+          </ul>
+          <p>
+            By default, an app that reaches red is <strong>blocked automatically</strong> and you
+            get a notification with an <strong>Unblock</strong> button. Apple apps are never
+            blocked this way. You can turn automatic blocking off, and mark an app as trusted.
+          </p>
+        </section>
+
+        <!-- 10 -->
+        <section id="map">
+          <h2><span class="num">10</span>World map and link graph</h2>
+          <p>
+            The <strong>world map</strong> draws a line from your location to each country your
+            apps contacted, over the chosen period (live, 1 h, 24 h, 7 days). Click a country to
+            see its servers and the apps that reached them.
+          </p>
+          <figure>
+            <img src="img/world-map.jpg" width="689" height="626" loading="lazy" alt="World map in the light theme with links to the United States and Switzerland." />
+          </figure>
+          <p>
+            The <strong>link graph</strong> connects each app to the domains it talks to: the
+            thicker the link, the more data. It is the quickest way to spot an app that talks to
+            far more services than expected.
+          </p>
+        </section>
+
+        <!-- 11 -->
+        <section id="stats">
+          <h2><span class="num">11</span>Statistics and reports</h2>
+          <p>
+            Totals over 24 hours or 7 days: volume, connections, blocks, throughput, volume per
+            hour, allowed versus blocked, and rankings by app, domain and country.
+          </p>
+          <figure class="narrow">
+            <img src="img/statistics.jpg" width="521" height="640" loading="lazy" alt="Statistics page." />
+          </figure>
+          <h3>Encryption</h3>
+          <p>
+            When protocol inspection is on (Settings), the first bytes of each allowed TCP
+            connection are read to identify the protocol version. You see the share of
+            <strong>TLS 1.3</strong>, <strong>TLS 1.3 post-quantum</strong> (hybrid key exchange
+            such as X25519MLKEM768), TLS 1.2 and <strong>plain HTTP</strong>, and which apps still
+            use unencrypted connections.
+          </p>
+          <figure>
+            <img src="img/encryption.jpg" width="850" height="108" loading="lazy" alt="Encryption statistics." />
+          </figure>
+          <div class="limit">
+            <p>
+              Detection covers TLS over TCP. HTTP/3 (QUIC) detection is a separate option, off by
+              default. The content of encrypted traffic is never read.
+            </p>
+          </div>
+          <h3>HTTP/3 and post-quantum encryption</h3>
+          <p>
+            Browsers increasingly use <strong>HTTP/3</strong>, which runs over UDP (QUIC) instead
+            of TCP. Turn on <span class="path">Settings › Inspection › Also recognize HTTP/3
+            (QUIC) and its post-quantum encryption</span> to have these connections recognized
+            too. The extension looks at the first packets of each HTTP/3 connection (UDP, port
+            443) in both directions and reads the start of the handshake, whose keys are public.
+            The inspector then shows, for example, <strong>HTTP/3 post-quantum</strong>.
+          </p>
+          <figure>
+            <img src="img/http3-pq-fr.jpg" width="689" height="170" loading="lazy" alt="Inspector showing Encryption: HTTP/3 post-quantum for www.google.com." />
+            <figcaption>An HTTP/3 connection with post-quantum key exchange (French interface: « HTTP/3 post-quantique »).</figcaption>
+          </figure>
+          <h3>Reports</h3>
+          <ul>
+            <li><strong>7-day report</strong> from the Statistics page.</li>
+            <li>
+              <strong>Monthly report</strong>, created automatically at the start of each month
+              as Markdown and CSV (one line per app and domain), in the reports folder of your
+              Documents.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 12 -->
+        <section id="dns">
+          <h2><span class="num">12</span>DNS log</h2>
+          <p>
+            The domain names apps asked to reach, with the app, the number of requests, the volume,
+            the verdict and the time. Some apps (certain browsers) only show up with their IP
+            address, because macOS does not pass the name along.
+          </p>
+          <figure>
+            <img src="img/dns-log.jpg" width="864" height="217" loading="lazy" alt="DNS log with domains, apps, volume and verdict." />
+          </figure>
+          <p>
+            Reputation comes from lists downloaded to your Mac: <strong>no domain is sent
+            elsewhere</strong> to be checked.
+          </p>
+          <p>
+            Click a row to open the <strong>details and actions panel</strong>: block or allow
+            the domain for all apps, block the whole domain (<em>*.example.com</em>), block it
+            temporarily, see it in History or copy it.
+          </p>
+        </section>
+
+        <!-- 13 -->
+        <section id="anomalies">
+          <h2><span class="num">13</span>Anomalies</h2>
+          <p>A log of unusual events, each with a severity (info, warning, critical):</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Detection</th><th>What triggers it</th></tr>
+              <tr><td>Data spike</td><td>Much more traffic than usual over 5 minutes.</td></tr>
+              <tr><td>Unusual upload</td><td>An app sends far more than it receives (default: over 50 MB in 15 min and 10 times what it received).</td></tr>
+              <tr><td>New country</td><td>First contact with a country.</td></tr>
+              <tr><td>Risky domains</td><td>Contact with a malicious, recently registered or suspicious domain.</td></tr>
+              <tr><td>Unusual ports</td><td>Connections outside the local network on uncommon ports.</td></tr>
+              <tr><td>Night activity</td><td>An app never active between midnight and 6 AM suddenly is.</td></tr>
+              <tr><td>Block bursts</td><td>Many blocked connections from one app in 10 minutes.</td></tr>
+              <tr><td>DNS outside the system</td><td>An app queries a DNS server directly (port 53 or 853, or a known DNS-over-HTTPS service), bypassing your Mac’s DNS settings.</td></tr>
+              <tr><td>Daily quota</td><td>An app reaches the daily volume you set for it.</td></tr>
+            </table>
+          </div>
+          <figure>
+            <img src="img/anomalies.jpg" width="569" height="698" loading="lazy" alt="Anomalies page with the alert chart, the log and the list of detections." />
+          </figure>
+          <h3>Acting on an alert</h3>
+          <p>
+            Each entry has an actions menu: mark as read or handled, show the history of the app or
+            domain, block the app, block the domain, block the country, or stop reporting this
+            kind of event for this app.
+          </p>
+          <figure>
+            <img src="img/anomaly-menu.jpg" width="844" height="288" loading="lazy" alt="Actions menu of a New country alert." />
+          </figure>
+          <h3>Thresholds, quiet hours and quotas</h3>
+          <ul>
+            <li><strong>Thresholds</strong>: lower them to catch more, at the risk of false alerts.</li>
+            <li><strong>Quiet hours</strong>: no banners during a time range; events are still logged.</li>
+            <li><strong>Daily quotas</strong>: once an app reaches its quota, it is blocked until midnight (alert at 80 %).</li>
+            <li>The log can be filtered and exported as CSV.</li>
+          </ul>
+          <figure class="small">
+            <img src="img/thresholds.jpg" width="420" height="308" loading="lazy" alt="Alert thresholds sheet." />
+          </figure>
+        </section>
+
+        <!-- 14 -->
+        <section id="ai">
+          <h2><span class="num">14</span>AI security</h2>
+          <p>
+            AI assistants and agents can read your files, run commands and call online services.
+            The <strong>AI security</strong> page shows which apps talk to AI services, which
+            agents run on your Mac and what tools they were given, and lets you restrict them. The
+            inventory is refreshed every 30 seconds; <strong>Refresh</strong> runs it at once.
+            While the history is still loading after launch, the page shows <em>Analysis in
+            progress…</em>.
+          </p>
+
+          <h3>Summary and score</h3>
+          <p>
+            At the top, a <strong>summary</strong> gives an <strong>AI security score</strong> out
+            of 100: <span class="pill green">85 and above</span> all good,
+            <span class="pill yellow">60 to 84</span> worth a look,
+            <span class="pill red">below 60</span> to handle. Each point to handle (an API key in
+            plain text, a model server open to the network, hidden AI, a risky, new or undeclared
+            MCP server, an agent over its budget) costs points and opens the right tab when you
+            click it. When there is nothing to handle, the summary says so.
+          </p>
+          <figure>
+            <img src="img/ai-summary-en.jpg" width="1280" height="804" loading="lazy" alt="AI security page: summary with a score of 73 out of 100, two points to handle, tabs and the Services list." />
+            <figcaption>Summary, score and the Services tab (test data).</figcaption>
+          </figure>
+          <p>
+            The page is then split into five tabs: <strong>Services</strong>,
+            <strong>Agents</strong>, <strong>MCP</strong>, <strong>Keys</strong> and
+            <strong>Alerts</strong>. Clicking a line in any tab opens a <strong>details and
+            actions</strong> panel on the right.
+          </p>
+
+          <h3>Pause AI</h3>
+          <p>
+            <strong>Pause AI</strong> blocks every online AI service in the catalog, for all apps,
+            browsers included: for 15 minutes, 1 hour, 4 hours or until you click
+            <strong>Resume AI</strong>. Blocked connections show the reason “AI paused”.
+          </p>
+
+          <h3>Services</h3>
+          <p>
+            AI services contacted over the last 7 days, one line per app and service. The catalog
+            covers the main providers (Anthropic, OpenAI, Google, Mistral, GitHub Copilot,
+            Microsoft Copilot, Hugging Face, xAI, Meta AI, Perplexity…), coding tools (Tabnine,
+            Sourcegraph, JetBrains AI, Amazon Q, Kiro, Augment, Devin…), image, video and voice
+            services (Midjourney, Runway, Suno, Deepgram…) and inference platforms (Cerebras,
+            DeepInfra, NVIDIA NIM, fal…). Each line has a badge:
+          </p>
+          <ul>
+            <li><span class="pill orange">Agent or assistant</span> an app made to work with AI (Claude, ChatGPT, Cursor…).</li>
+            <li><span class="pill blue">Browser</span> AI used from a web page.</li>
+            <li>
+              <span class="pill yellow">Hidden AI</span> an app that is neither an assistant nor a
+              browser but still talks to an AI service. Not necessarily bad, but worth knowing.
+            </li>
+          </ul>
+          <p>
+            Anthropic addresses are recognized even when an app connects by IP address without a
+            domain name. From a line you can block that service for that app, or for all apps.
+          </p>
+
+          <h3>Agents</h3>
+          <p>
+            Each known agent (Claude, Claude Code, Codex, Cursor, Gemini CLI, Copilot, Amp, Kiro,
+            Amazon Q, Qwen Code, Warp, Ollama…) appears with its state, the programs it launched
+            and the sites it contacted. Each site is labelled: <em>AI service</em>,
+            <em>development tool</em> (code repositories, package registries),
+            <span class="pill yellow">telemetry</span> (usage measurement and crash reports, such
+            as Datadog, Sentry or Statsig), <em>unnamed address</em> or <em>outside the list</em>
+            (what confinement would block). The details panel shows the send history
+            <strong>hour by hour</strong> and lets you allow or block a site for that agent.
+          </p>
+          <figure>
+            <img src="img/ai-agents-en.jpg" width="1280" height="804" loading="lazy" alt="Agents tab: Claude Code unfolded with its hour-by-hour send chart, its sites labelled AI or telemetry, and the Confine, Leash and Budget buttons." />
+            <figcaption>The Agents tab, with the Confine, Leash and Budget menus of each agent.</figcaption>
+          </figure>
+          <ul>
+            <li>
+              <strong>Confine</strong>: the agent <em>and the programs it launches</em> (curl, git,
+              npm…) can only reach its AI services, code repositories, package registries and the
+              local network; everything else is blocked, with the reason “Confined agent” in
+              History. Extending confinement to launched programs is an option, on by default.
+              <strong>Release</strong> removes these rules.
+            </li>
+            <li>
+              <strong>Leash</strong> (15 minutes, 1 hour or 4 hours): every new destination of the
+              agent is asked to you, even if it has a “whole app” rule.
+            </li>
+            <li>
+              <strong>Block telemetry</strong>: one click creates a block rule, for that agent, for
+              each telemetry domain it contacted.
+            </li>
+            <li>
+              <strong>Send budget</strong>: the volume the agent and its programs may send per day.
+              You get an alert at 80 % and at 100 %, and you can choose to block the agent until
+              midnight once the budget is exceeded. <strong>Lift the block</strong> lets it
+              connect again until the next day.
+            </li>
+            <li><strong>Forget this activity</strong> clears the agent’s list of destinations.</li>
+          </ul>
+          <p>
+            Local model servers (Ollama on port 11434, LM Studio on 1234, Jan on 1337, llama.cpp)
+            are listed here too, with a warning when one is open to the network, so any device on
+            the same Wi-Fi could use it, and how to close it.
+          </p>
+
+          <h3>MCP</h3>
+          <p>
+            MCP servers give agents tools (files, browser, online services). DarkSlayer Gate reads
+            the known configuration files (Claude, Claude Code, Cursor, Windsurf, VS Code, Gemini
+            CLI, Codex, LM Studio, Zed), spots the servers that are running, and flags:
+          </p>
+          <ul>
+            <li><strong>New or changed</strong> servers since the last scan, until you mark them as seen.</li>
+            <li><strong>Undeclared</strong> servers: running but absent from every configuration file.</li>
+            <li>
+              <strong>Risky</strong> servers: package downloaded at each launch with no fixed
+              version, remote server reached over plain HTTP, command that downloads a script and
+              runs it, access to the whole disk or home folder, key or token written in the command
+              line.
+            </li>
+          </ul>
+          <p>Keys and tokens are never shown in full nor stored.</p>
+          <figure>
+            <img src="img/ai-mcp-fr.jpg" width="1356" height="258" loading="lazy" alt="MCP tab with two test servers flagged: unencrypted, unpinned version and broad file access." />
+            <figcaption>Two test MCP servers and their risks (French interface).</figcaption>
+          </figure>
+          <figure>
+            <img src="img/ai-panel-en.jpg" width="1280" height="804" loading="lazy" alt="Details and actions panel for an MCP server: client, type, command, file, risks explained, and actions." />
+            <figcaption>The details and actions panel, here for Claude Code in the Services tab.</figcaption>
+          </figure>
+
+          <h3>Keys</h3>
+          <p>
+            DarkSlayer Gate looks for <strong>API keys written in plain text</strong> in MCP
+            configuration files and in the files where they often end up (shell startup files such
+            as <code>.zshrc</code>, <code>.env</code> files, some agent settings). Any program run
+            in your session can read them. For each key found you see the service, the file and a
+            masked form, with a button to reveal the file in Finder and advice: move the key to the
+            Keychain or a secrets manager, and revoke it at the provider if the file may have been
+            shared. A key can be ignored. Keys are never kept or sent: only a masked form and a
+            fingerprint remain. The search can be turned off in the Alerts tab.
+          </p>
+          <figure>
+            <img src="img/ai-keys-en.jpg" width="1280" height="810" loading="lazy" alt="Keys tab: a test Anthropic key found in plain text, shown masked with its file and line." />
+            <figcaption>A (fake) key found in plain text, always masked.</figcaption>
+          </figure>
+
+          <h3>Alerts and AI report</h3>
+          <ul>
+            <li>
+              Alerts, each with its own switch: large upload to an AI service (over 20 MB on one
+              connection), an agent contacting a domain it never reached, a local model server open
+              to the network, an API key in plain text, an MCP server added or changed, an agent
+              nearing then exceeding its send budget. They arrive in
+              <a href="#anomalies">Anomalies</a> with a banner.
+            </li>
+            <li><strong>AI report</strong> menu: current or last month, as Markdown and CSV, in the reports folder of your Documents.</li>
+          </ul>
+
+          <div class="limit">
+            <p>
+              DarkSlayer Gate sees destinations and volumes, never the content of the exchanges
+              (encrypted): it cannot tell which files or text go to an AI. Confinement follows the
+              programs an agent launches as long as they remain its descendants: a program that
+              detaches (background service) escapes it, and a freshly relaunched agent is only
+              covered at the next scan (30 seconds at most). The leash and the budget block apply
+              to the agent itself. “Pause AI” blocks the services in the catalog, not an unknown
+              service. API keys are only searched in known files and recognized by their shape. An
+              MCP server launched with no recognizable word in its command and absent from the
+              configuration files is not spotted.
+            </p>
+          </div>
+        </section>
+
+        <!-- 15 -->
+        <section id="downloads">
+          <h2><span class="num">15</span>Download protection</h2>
+          <p>
+            Off by default. When on, every file that finishes downloading into your Downloads
+            folder is checked: signature and Gatekeeper verdict (apps, installers, disk images),
+            where it came from, and a scan with the <strong>YARA-X</strong> engine using
+            <strong>Apple’s XProtect rules</strong> (read from macOS, so they follow Apple’s
+            updates) and your own rules. The page was called Downloads in earlier builds.
+            <strong>Scan a file…</strong> checks any file or app you pick, even with automatic
+            scanning off.
+          </p>
+          <figure>
+            <img src="img/downloads.jpg" width="850" height="134" loading="lazy" alt="Download scanning settings showing the YARA-X engine and XProtect rule versions." />
+          </figure>
+          <p>
+            The page shows which engine is in use and how fresh the rules are, for example
+            <em>“YARA-X engine active: XProtect rules (read from macOS) and your own rules”</em>
+            and <em>“XProtect rules: version …, updated by macOS on …”</em>. The rules are read
+            where macOS keeps them, so each XProtect update from Apple applies at once, with
+            nothing to download.
+          </p>
+          <p>A dangerous file is moved to quarantine, where it cannot run. You can restore it or move it to the Trash.</p>
+          <figure>
+            <img src="img/quarantine.jpg" width="850" height="76" loading="lazy" alt="EICAR test file detected and quarantined." />
+            <figcaption>An EICAR antivirus test file, detected and quarantined.</figcaption>
+          </figure>
+          <figure class="small">
+            <img src="img/quarantine-menu.jpg" width="475" height="207" loading="lazy" alt="Quarantine menu: restore to its place or move to Trash." />
+          </figure>
+          <figure>
+            <img src="img/clean-file.jpg" width="750" height="149" loading="lazy" alt="A clean file with Nothing to report." />
+            <figcaption>A clean file: nothing to report.</figcaption>
+          </figure>
+          <p>
+            An optional lookup of the file’s SHA-256 hash on MalwareBazaar (abuse.ch) needs your
+            own free key and sends only the hash, never the file.
+          </p>
+          <div class="limit">
+            <p>This complements XProtect and Gatekeeper. It is not a full antivirus.</p>
+          </div>
+        </section>
+
+        <!-- 16 -->
+        <section id="postquantum">
+          <h2><span class="num">16</span>Post-Quantum</h2>
+          <p>
+            Someone who records your encrypted traffic today can keep it and decrypt it later, once a
+            large enough quantum computer exists (<em>“harvest now, decrypt later”</em>). What decides
+            it is the <strong>key exchange</strong> chosen at the start of each TLS connection. Classical
+            exchanges (X25519, P-256, RSA, Diffie-Hellman) will not resist; <strong>hybrid</strong>
+            exchanges such as <code>X25519MLKEM768</code>, which add <strong>ML-KEM</strong>
+            (the FIPS 203 post-quantum standard), do.
+          </p>
+          <p>
+            The <strong>Post-Quantum</strong> page lists every encrypted connection (TLS, and HTTP/3
+            when its option is on) as <strong>Ready</strong>, <strong>Vulnerable</strong> or
+            <strong>Undetermined</strong>, one row per app and destination, with the algorithms read
+            in the server’s first answer: TLS version, <strong>key exchange group</strong> and
+            <strong>cipher suite</strong>. Nothing is decrypted and no content is read.
+          </p>
+          <ul>
+            <li><strong>Summary cards</strong>: ready, vulnerable and undetermined connections, and the share that is ready. Click a card to filter.</li>
+            <li><strong>Detected algorithms</strong>: most frequent groups (green = post-quantum, yellow = classical), suites and versions.</li>
+            <li><strong>Details panel</strong>: the status in plain words, the group and its number (e.g. <code>0x11EC</code>), its family, the suite split into exchange, authentication, cipher and hash, and classical weaknesses (RSA without forward secrecy, CBC, RC4, 3DES, SHA-1).</li>
+          </ul>
+          <p>
+            TLS 1.2 never offers a post-quantum exchange, so it is always listed as vulnerable; its
+            curve is sent after the certificate and is not shown. The server certificate itself stays
+            classical everywhere, which does not endanger data already exchanged.
+          </p>
+        </section>
+
+        <!-- 17 -->
+        <section id="protection">
+          <h2><span class="num">17</span>Protection</h2>
+          <p>All the global switches, on one page.</p>
+          <figure>
+            <img src="img/protection.jpg" width="857" height="746" loading="lazy" alt="Protection page." />
+          </figure>
+
+          <h3>Quiet mode</h3>
+          <p>
+            No more alerts: connections without a rule are handled automatically, either
+            <strong>allowed without asking</strong> or <strong>blocked without asking</strong>,
+            for 30 min, 1 h or until tomorrow. Rules and blocklists still apply.
+          </p>
+          <figure>
+            <img src="img/quiet-mode.jpg" width="739" height="367" loading="lazy" alt="Quiet mode active until 1:04." />
+          </figure>
+
+          <h3>Block all except…</h3>
+          <p>
+            Blocks every outgoing connection except those of the apps you tick. Essential network
+            services (DNS, DHCP) still work.
+          </p>
+
+          <h3>Cut Internet and schedules</h3>
+          <p>
+            <strong>Cut Internet</strong> blocks every app, Apple ones included, for a chosen
+            time; DNS and DHCP still go through. <strong>Schedules</strong> block an app, a group or
+            the whole Internet at given hours, on chosen days (for example every night from
+            22:00 to 07:00).
+          </p>
+          <figure>
+            <img src="img/new-schedule.jpg" width="804" height="730" loading="lazy" alt="New schedule sheet with days and time range." />
+          </figure>
+          <figure>
+            <img src="img/schedule.jpg" width="756" height="475" loading="lazy" alt="A running schedule blocking example.org for curl every day from 22:00 to 07:00." />
+            <figcaption>A schedule in progress.</figcaption>
+          </figure>
+
+          <h3>Game mode</h3>
+          <p>
+            Everything is allowed with no alert and no anomaly banner (except critical ones).
+            Rules and blocklists still apply. It can start by itself when one of the apps you chose
+            comes to the front, and goes back to normal at the end of the duration, when that app
+            quits or after 10 minutes in the background.
+          </p>
+          <figure>
+            <img src="img/game-mode.jpg" width="964" height="456" loading="lazy" alt="Game mode active until 3:22 with a Stop button." />
+          </figure>
+
+          <h3>Temporary rules</h3>
+          <p>
+            Rules created for 15 min, 1 h, until tonight, until DarkSlayer Gate quits or until the
+            Mac restarts (from alerts, connection menus or Applications). They disappear by
+            themselves; you can extend them or make them permanent.
+          </p>
+          <figure>
+            <img src="img/temporary-rule.jpg" width="680" height="206" loading="lazy" alt="A temporary rule blocking curl, with +1 h, Make permanent and Remove." />
+          </figure>
+
+          <h3>Blocked countries</h3>
+          <p>
+            Blocks servers located in a country, using an IP address database built into the app
+            (DB-IP): no network lookup. A server can be misplaced (CDN, VPN), so an
+            <strong>Allow</strong> rule on a precise domain always wins.
+          </p>
+
+          <h3>Download protection</h3>
+          <p>
+            A summary card of the <a href="#downloads">Download protection</a> page, so every
+            protection is on one page: the same switch as <strong>Scan downloads</strong> (with a
+            warning if macOS has not given access to the Downloads folder), the state of the
+            YARA-X engine, the <strong>Files scanned</strong>, <strong>Dangerous</strong> and
+            <strong>Quarantined</strong> counters, the optional MalwareBazaar lookup,
+            <strong>Scan a file…</strong> and <strong>See scanned files</strong>.
+          </p>
+
+          <h3>Blocklists</h3>
+          <p>
+            Turn on ready-made lists: ads and trackers, malware and phishing, malicious IP
+            addresses, and a list of domains registered in the last 7 days. They are downloaded
+            from their public sources and updated by the app. Each block names the list that caused
+            it.
+          </p>
+
+          <h3>Encrypt DNS</h3>
+          <p>
+            Optional (“Encrypt DNS (DNS over HTTPS)”). DarkSlayer Gate reads your DNS queries on
+            the Mac, then sends them encrypted to the service you choose. The DNS log and the
+            blocks keep working. The network and the Internet provider no longer see the names of
+            the sites you visit; the chosen service does, so pick one you trust.
+          </p>
+          <p>
+            The option <strong>“If the encrypted service does not answer, send nothing
+            unencrypted”</strong> decides what happens when the service is unreachable (outage,
+            hotel Wi-Fi portal):
+          </p>
+          <ul>
+            <li><strong>On</strong>: websites stop opening while the service does not answer, but no DNS query leaves unencrypted.</li>
+            <li><strong>Off</strong>: the network’s DNS takes over, unencrypted, so the Internet keeps working.</li>
+          </ul>
+          <p>
+            Either way, local names (router, printer, .local) go through the network’s DNS.
+          </p>
+          <p>
+            The default service is <strong>Cloudflare (anti-malware)</strong>, which blocks known
+            malicious domains. <strong>Quad9 is not available in France</strong>: since November 24,
+            2026 it refuses every query coming from France, following a court ruling. Quad9
+            publishes no list of supported countries; it is open everywhere else, but it detects
+            France by IP address, so it may also refuse near the border or behind a VPN that exits
+            in France. The app shows this warning when Quad9 is selected.
+          </p>
+          <figure>
+            <img src="img/quad9-warning-fr.jpg" width="1568" height="184" loading="lazy" alt="Encrypted DNS settings with Quad9 selected and the orange warning that it is not available in France." />
+            <figcaption>The warning under Quad9 (French interface).</figcaption>
+          </figure>
+          <p>
+            If, for one minute, more than 60&nbsp;% of queries get no usable answer, DarkSlayer Gate
+            turns encrypted DNS off so the Mac keeps its Internet access, and tells you (in strict
+            mode it only warns you).
+          </p>
+
+          <h3>Block DNS that bypasses the Mac</h3>
+          <p>
+            Optional. Apps that query a DNS server directly (ports 53 and 853) or a known
+            DNS-over-HTTPS service are blocked and fall back on the system DNS. Your router’s DNS
+            stays allowed. These events appear in Anomalies even when the option is off.
+          </p>
+          <figure>
+            <img src="img/dns-bypass.jpg" width="681" height="202" loading="lazy" alt="Anomaly: DNS outside the system for dig." />
+          </figure>
+        </section>
+
+        <!-- 18 -->
+        <section id="rules">
+          <h2><span class="num">18</span>Rules</h2>
+          <p>
+            All your rules, grouped by app, with the target, action, profile and expiry. Tick or
+            untick a rule to turn it on or off. Select several rules to delete them at once.
+          </p>
+          <figure class="narrow">
+            <img src="img/rules.jpg" width="573" height="698" loading="lazy" alt="Rules page." />
+          </figure>
+          <h3>Creating or editing a rule</h3>
+          <p>
+            Click <strong>+ New rule</strong>, or double-click an existing rule (or choose
+            <em>Edit…</em>) to change it.
+          </p>
+          <ul>
+            <li><strong>Applies to</strong>: one app, a group of apps or all apps.</li>
+            <li><strong>Target</strong>: a domain or IP (with or without subdomains), a country, or everything.</li>
+            <li><strong>Action</strong>: allow or block.</li>
+            <li><strong>Profile</strong>: one profile or all of them.</li>
+            <li><strong>Duration</strong>: permanent, temporary or until restart.</li>
+            <li><strong>Only at certain hours</strong>: days of the week and a time range (it may run past midnight).</li>
+          </ul>
+          <figure class="narrow">
+            <img src="img/new-rule.jpg" width="502" height="559" loading="lazy" alt="New rule sheet blocking a domain every day from 22:00 to 07:00." />
+          </figure>
+          <h3>Which rule wins?</h3>
+          <p>
+            The most specific rule wins: a rule for one app beats a rule for all apps, and an exact
+            domain beats its parent domain (so you can block <em>example.com</em> but allow
+            <em>www.example.com</em>).
+          </p>
+          <h3>Profiles</h3>
+          <p>
+            Rules belong to a profile (Home, Work, Public Wi-Fi) or to all of them. Switch profile
+            from the Filtering card; DarkSlayer Gate can also switch automatically depending on the
+            Wi-Fi network.
+          </p>
+          <figure>
+            <img src="img/rules-profile.jpg" width="855" height="166" loading="lazy" alt="Rules with their Home profile." />
+          </figure>
+          <h3>App groups</h3>
+          <p>
+            Built-in groups (browsers, messaging, cloud storage) and your own groups let one rule
+            cover several apps.
+          </p>
+          <figure>
+            <img src="img/until-restart.jpg" width="756" height="98" loading="lazy" alt="A rule blocking example.org until restart." />
+            <figcaption>A rule that lasts until the Mac restarts.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 19 -->
+        <section id="blocked">
+          <h2><span class="num">19</span>Blocked and History</h2>
+          <p>
+            <strong>Blocked</strong> lists every blocked connection with its <strong>reason</strong>:
+            the rule, the blocklist, the country, Block all, quiet mode, a schedule, AI paused, a
+            confined agent, an exceeded AI budget, DNS outside the system… Identical lines are
+            grouped (×N).
+          </p>
+          <p>
+            Above the list, the <strong>By reason</strong> summary counts the blocks of each
+            reason. Click a reason to see only its blocks; <strong>All reasons</strong> shows
+            everything again.
+          </p>
+          <figure>
+            <img src="img/blocked-summary.jpg" width="1280" height="810" loading="lazy" alt="Blocked page with the By reason summary at the top: blocklist, rules, Block all, AI budget exceeded." />
+            <figcaption>Blocked, with the By reason summary.</figcaption>
+          </figure>
+          <h3>Why is it blocked?</h3>
+          <p>
+            Click a blocked row: the panel on the right starts with a <strong>Why is it
+            blocked?</strong> card. It explains the cause in plain words (your rule, with its
+            creation and expiry dates; a blocklist; Block all; AI paused; an AI budget; a confined
+            or leashed agent; DNS outside the system; quiet mode or your policy for unknown
+            connections; your answer to an alert), says how many times the same reason blocked in
+            the last 24 hours, and offers the right action: <strong>Show the rule</strong>,
+            <strong>Open Protection</strong>, <strong>Stop “Block all”</strong>, <strong>Lift the
+            block until midnight</strong>, <strong>Open AI Security</strong> or <strong>Allow …
+            for 1 h</strong>. Blocks recorded before this feature may say “Reason not recorded”;
+            a block whose rule was deleted since says “Deleted rule”.
+          </p>
+          <figure>
+            <img src="img/blocked-why.jpg" width="1280" height="810" loading="lazy" alt="History with a blocked Weather connection selected: the Why is it blocked? card names the whole-app rule, its creation date and a Show the rule link." />
+            <figcaption>The Why is it blocked? card, at the top of the details panel.</figcaption>
+          </figure>
+          <h3>History</h3>
+          <p>
+            <strong>History</strong> keeps every connection for 90 days, with filters by period,
+            app, country, state, port, night-time and unencrypted connections, and a search field.
+          </p>
+          <p>
+            In <strong>Blocked</strong>, <strong>History</strong> and the <strong>DNS log</strong>,
+            a click on a row opens a panel on the right with the details of the connection
+            (state, encryption, reputation) and the same actions as the inspector: block or
+            allow, block the whole domain, block temporarily, see in History, copy.
+          </p>
+          <figure>
+            <img src="img/history.jpg" width="804" height="730" loading="lazy" alt="History page." />
+          </figure>
+        </section>
+
+        <!-- 20 -->
+        <section id="settings">
+          <h2><span class="num">20</span>Settings</h2>
+          <h3>Appearance and language</h3>
+          <p>
+            Dark (black and orange, default), light (white and orange) or follow the system.
+            Language: English (US) or French. Picking a language changes nothing yet: the choice
+            is saved, and the app restarts in that language, only when you click
+            <strong>Relaunch now</strong>. <strong>Cancel</strong> keeps the current language.
+          </p>
+          <figure>
+            <img src="img/language-fr.jpg" width="507" height="86" loading="lazy" alt="Language setting with Français and English (US), Cancel and Relaunch now buttons." />
+          </figure>
+          <h3>Inspection</h3>
+          <p>
+            <strong>Protocol inspection</strong> identifies the encryption of TCP connections.
+            <strong>HTTP/3 inspection</strong> does the same for QUIC and is off by default (see
+            <a href="#stats">Statistics</a>).
+          </p>
+          <h3>Keyboard shortcuts</h3>
+          <p>Global shortcuts work from any app, without accessibility permission:</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Shortcut</th><th>Action</th></tr>
+              <tr><td><kbd>⌃⌥⌘L</kbd></td><td>Block everything / unblock</td></tr>
+              <tr><td><kbd>⌃⌥⌘S</kbd></td><td>Quiet mode for 1 h / stop</td></tr>
+              <tr><td><kbd>⌃⌥⌘I</kbd></td><td>Cut Internet for 15 min / restore</td></tr>
+              <tr><td><kbd>⌃⌥⌘B</kbd></td><td>Block the frontmost app for 1 h</td></tr>
+              <tr><td><kbd>⌃⌥⌘G</kbd></td><td>Show DarkSlayer Gate</td></tr>
+            </table>
+          </div>
+          <p>
+            In the Shortcuts app (and with Siri), DarkSlayer Gate also offers actions to change
+            profile, toggle quiet mode or game mode, block everything, cut or restore the Internet,
+            and allow or block an app. A widget shows the status at a glance.
+          </p>
+          <h3>Export and import</h3>
+          <p>
+            Export your rules and settings (lists, quotas, Wi-Fi profiles, protection) to a
+            <strong>.dsgate</strong> file encrypted with your password (AES-GCM, key derived with
+            PBKDF2). Import it on another Mac: a summary shows what was added. There is no cloud
+            sync.
+          </p>
+          <figure class="small">
+            <img src="img/export.jpg" width="216" height="196" loading="lazy" alt="Encrypting progress bar during export." />
+          </figure>
+        </section>
+
+        <!-- 21 -->
+        <section id="privacy">
+          <h2><span class="num">21</span>Privacy and limits</h2>
+          <h3>What stays on your Mac</h3>
+          <ul>
+            <li>Connections, history, rules, anomalies and reports.</li>
+            <li>IP geolocation (built-in database) and domain reputation (lists stored locally).</li>
+          </ul>
+          <h3>What goes on the network</h3>
+          <ul>
+            <li>Downloading the blocklists you turned on, from their public sources.</li>
+            <li>The MalwareBazaar hash lookup, only if you turn it on.</li>
+            <li>Your DNS queries, sent encrypted to the service you chose, only if you turn on <a href="#protection">Encrypt DNS</a>.</li>
+          </ul>
+          <h3>Known limits</h3>
+          <ul>
+            <li>DarkSlayer Gate filters <strong>outgoing</strong> connections. The macOS firewall handles incoming ones.</li>
+            <li>Country location can be wrong for CDNs and VPNs.</li>
+            <li>Encryption detection reads only the start of the connection, and covers TLS 1.3 post-quantum over TCP; QUIC is optional.</li>
+            <li>Some apps only appear with an IP address in the DNS log.</li>
+            <li>Encrypted DNS settings set by another app cannot run at the same time as the filter on macOS: use DarkSlayer Gate’s own “Encrypt DNS” option (see <a href="#protection">Protection</a>).</li>
+          </ul>
+        </section>
+
+        <!-- 22 -->
+        <section id="trouble">
+          <h2><span class="num">22</span>Troubleshooting</h2>
+          <h3>“Extension not connected”</h3>
+          <p>
+            Check that DarkSlayer Gate is on in
+            <span class="path">System Settings › General › Login Items &amp; Extensions › Network Extensions</span>
+            and in <span class="path">System Settings › Network › Filters</span>. Then click
+            <strong>Turn on the filter</strong> in Settings. After an update of the extension,
+            restarting the Mac may be needed.
+          </p>
+          <h3>A site or app stopped working</h3>
+          <p>
+            Open <strong>Blocked</strong>, search for the app or domain and click the row: the
+            <strong>Why is it blocked?</strong> card names the cause and the action to take. Remove
+            or change the matching rule, turn off the list in Protection, or add an
+            <strong>Allow</strong> rule for that precise domain.
+          </p>
+          <h3>Too many alerts</h3>
+          <p>
+            Use quiet mode with “allow without asking” while you set things up, or raise the
+            anomaly thresholds and set quiet hours.
+          </p>
+          <h3>Uninstalling</h3>
+          <p>
+            Quit the app and move it to the Trash: macOS removes its network extension. Your
+            reports and exports stay in your Documents.
+          </p>
+        </section>
+
+        <footer>
+          DarkSlayer Gate · draft documentation, not published. IP geolocation by
+          <a href="https://db-ip.com" rel="noopener">DB-IP</a> (CC BY 4.0).
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
