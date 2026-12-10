@@ -745,6 +745,7 @@ details p {
   background: transparent;
   max-width: 94vw;
   max-height: 92vh;
+  margin: auto;
   overflow: visible;
 }
 
@@ -753,8 +754,11 @@ details p {
 }
 
 #lightbox img {
+  display: block;
   max-width: 94vw;
   max-height: 92vh;
+  object-fit: contain;
+  cursor: zoom-out;
   border-radius: 10px;
   box-shadow: var(--shadow);
 }
