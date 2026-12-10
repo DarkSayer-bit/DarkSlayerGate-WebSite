@@ -1,4 +1,4 @@
-# DarkSlayer-WebSIte
+# DarkSlayerGate-WebSite
 
 Site dynamique et sécurisé propulsé par **Hono** et **Cloudflare Workers** (avec **Workers Static Assets**).
 
@@ -22,7 +22,7 @@ Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub P
 
 ## Déploiement sur Cloudflare depuis GitHub
 1. Ouvrir ce dossier dans **GitHub Desktop** (*File → Add Local Repository*) et cliquer sur **Publish repository**.
-2. Dans le dashboard **Cloudflare** → **Workers & Pages** → **Create** → **Import a repository**, sélectionner `DarkSayer-bit/DarkSlayer-WebSIte`.
+2. Dans le dashboard **Cloudflare** → **Workers & Pages** → **Create** → **Import a repository**, sélectionner `DarkSayer-bit/DarkSlayerGate-WebSite`.
 3. Commande de build : `npm install` (ou laisser vide si géré automatiquement) et commande de déploiement : `npx wrangler deploy`.
 
 ## Déploiement automatique
