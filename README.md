@@ -26,4 +26,4 @@ Le site est 100 % statique : `public/` peut aussi être servi tel quel (GitHub P
 3. Commande de build : `npm install` (ou laisser vide si géré automatiquement) et commande de déploiement : `npx wrangler deploy`.
 
 ## Déploiement automatique
-Chaque commit sur `main` déclenche un build Cloudflare Workers Builds (application GitHub « Cloudflare Workers and Pages ») qui lance `npx wrangler deploy`. Site en ligne : https://darkslayer-website.darkslayer-gate.workers.dev
+Chaque commit sur `main` déclenche un build Cloudflare Workers Builds (application GitHub « Cloudflare Workers and Pages ») qui lance `npx wrangler deploy`. Site en ligne : https://darkslayergate-website.darkslayer-gate.workers.dev
