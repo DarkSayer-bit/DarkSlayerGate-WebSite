@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DarkSlayer Gate · The Mac firewall that also watches your AI agents</title>
+    <meta
+      name="description"
+      content="DarkSlayer Gate shows every connection your Mac makes in real time, including those of your AI assistants and agents, blocks ads, trackers and unwanted countries, and warns you when an app behaves oddly. Everything stays on your Mac."
+    />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DarkSlayer Gate · Visual firewall for Mac" />
+    <meta
+      property="og:description"
+      content="See who talks to the Internet from your Mac, and decide who gets to."
+    />
+    <meta property="og:image" content="/img/og-image.jpg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="fr" href="/fr/" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top" aria-label="DarkSlayer Gate, back to top">
+          <img src="/img/favicon-64.png" alt="" width="32" height="32" />
+          <span>DarkSlayer <strong>Gate</strong></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="sr-only">Open menu</span>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav id="menu" class="menu" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#ai">AI security</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a class="lang" href="/fr/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+          <a class="btn btn-small" href="#availability">Availability</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">Network firewall for Mac, AI agents included</p>
+            <h1>
+              See what your apps and AI agents send from your Mac.
+              <span class="accent">Decide who gets to.</span>
+            </h1>
+            <p class="lead">
+              Every app on your Mac connects to servers you never see: updates, analytics, ads,
+              trackers. AI assistants and coding agents add their own. DarkSlayer Gate shows it all
+              live, in plain language, and lets you allow, block or confine in one click.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#features">Explore the features</a>
+              <a class="btn btn-ghost" href="#ai">AI security</a>
+            </div>
+            <ul class="pills" aria-label="At a glance">
+              <li>Everything stays on your Mac</li>
+              <li>Watches AI agents and MCP servers</li>
+              <li>No account, no cloud subscription</li>
+              <li>English · Français</li>
+            </ul>
+          </div>
+          <figure class="hero-shot">
+            <img
+              class="zoomable"
+              src="/img/captures/connexions.jpg"
+              width="716"
+              height="872"
+              alt="Live connections window: Claude Code connects to api.anthropic.com, with the country, TLS 1.3 encryption and the developer's verified identity."
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- PROMISES -->
+      <section class="promises" aria-label="Our commitments">
+        <div class="wrap promise-grid">
+          <article>
+            <h2>Local first</h2>
+            <p>
+              Analysis happens on your Mac. Your connections, history and rules are never sent to
+              a server.
+            </p>
+          </article>
+          <article>
+            <h2>You stay in control</h2>
+            <p>
+              Nothing is blocked behind your back. Every block shows its reason, and you can
+              always undo it.
+            </p>
+          </article>
+          <article>
+            <h2>Plain language</h2>
+            <p>
+              No need to be a network engineer: app names, countries, flags and domain reputation
+              are all easy to read.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- MAIN FEATURES -->
+      <section id="features" class="section">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2>Everything leaving your Mac, finally visible</h2>
+            <p>
+              DarkSlayer Gate relies on Apple’s official network extension framework (Network
+              Extension) to observe and filter the connections of all your apps.
+            </p>
+          </header>
+
+          <article class="feature">
+            <div class="feature-text">
+              <p class="tag">Monitoring</p>
+              <h3>Live connections, and who is behind them</h3>
+              <p>
+                Each connection appears the moment it opens: the app, the server it reaches, the
+                country, the port, the amount of data and its state (allowed, blocked, new).
+              </p>
+              <ul class="checks">
+                <li>
+                  <strong>App identity</strong>: who signed it, whether Apple checked it
+                  (notarized), where it is installed and which program launched it.
+                </li>
+                <li>
+                  <strong>What’s new</strong>: apps and domains seen for the first time today
+                  are highlighted.
+                </li>
+                <li>
+                  <strong>First-connection alert</strong>: you choose to allow or block, once or
+                  for good.
+                </li>
+              </ul>
+            </div>
+            <figure class="feature-shot">
+              <img
+                class="zoomable"
+                src="/img/captures/connexions-sombre.jpg"
+                width="689"
+                height="626"
+                loading="lazy"
+                alt="List of live connections with the app, destination, country, port and activity."
+              />
+            </figure>
+          </article>
+
+          <article class="feature reverse">
+            <div class="feature-text">
+              <p class="tag">Blocking</p>
+              <h3>Ads, trackers and malicious sites cut off at the source</h3>
+              <p>
+                Turn on well-known blocklists (ads and trackers, phishing, malicious IP addresses)
+                and DarkSlayer Gate applies them to every app, not just your browser.
+              </p>
+              <ul class="checks">
+                <li>
+                  Every block explains itself: a “Why is it blocked?” card names the rule, list or
+                  setting, with the action to undo it, and blocks are summed up by reason.
+                </li>
+                <li>
+                  Domain reputation: ad, tracker, domain registered less than 7 days ago,
+                  blocklisted.
+                </li>
+                <li>Block whole countries with a built-in geolocation database, no online lookups.</li>
+              </ul>
+            </div>
+            <figure class="feature-shot">
+              <img
+                class="zoomable"
+                src="/img/captures/bloquees.jpg"
+                width="955"
+                height="622"
+                loading="lazy"
+                alt="Blocked connections: ad domains tagged as ad / tracker and a Japanese server blocked by a country rule."
+              />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-text">
+              <p class="tag">Rules</p>
+              <h3>Precise rules, without getting lost</h3>
+              <p>
+                Allow a whole app, a single domain or all of its subdomains. Group your rules into
+                profiles (Home, Work, Public Wi-Fi) that switch automatically with the network.
+              </p>
+              <ul class="checks">
+                <li>Temporary rules: 15 min, 1 h, until tonight or until the next restart.</li>
+                <li>Schedules: cut off an app, a group or the whole Internet at night.</li>
+                <li>Ready-made app groups: browsers, messaging apps, cloud storage.</li>
+              </ul>
+            </div>
+            <figure class="feature-shot">
+              <img
+                class="zoomable"
+                src="/img/captures/regles.jpg"
+                width="573"
+                height="698"
+                loading="lazy"
+                alt="Rules page listing apps, their Allow or Block action, profile and expiry."
+              />
+            </figure>
+          </article>
+
+          <article class="feature reverse">
+            <div class="feature-text">
+              <p class="tag">Understand</p>
+              <h3>Statistics, world map and reports</h3>
+              <p>
+                How much data leaves each day, to which countries, which apps are the chattiest,
+                what share of connections is encrypted: it is all summed up at a glance.
+              </p>
+              <ul class="checks">
+                <li>World map of contacted servers, app → domain link graph.</li>
+                <li>Hour-by-hour timeline, with night-time activity highlighted.</li>
+                <li>Monthly report in Markdown and CSV, saved on your Mac.</li>
+              </ul>
+            </div>
+            <figure class="feature-shot">
+              <img
+                class="zoomable"
+                src="/img/captures/statistiques.jpg"
+                width="521"
+                height="640"
+                loading="lazy"
+                alt="Statistics for the last 24 hours: total volume, connections, blocked connections, volume per app, per domain and per country."
+              />
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-text">
+              <p class="tag">Protection</p>
+              <h3>One dashboard to take back control</h3>
+              <p>
+                The settings that matter are gathered on a single page, each with a clear sentence
+                explaining what it does.
+              </p>
+              <ul class="checks">
+                <li><strong>Quiet mode</strong>: no alerts for 30 min, 1 h or until tomorrow.</li>
+                <li><strong>Block all except…</strong>: only the apps you tick can go out.</li>
+                <li><strong>Game mode</strong>: no interruptions while a game is in front.</li>
+                <li><strong>DNS outside the system</strong>: spots apps that bypass your Mac’s DNS.</li>
+              </ul>
+            </div>
+            <figure class="feature-shot">
+              <img
+                class="zoomable"
+                src="/img/captures/protection.jpg"
+                width="857"
+                height="552"
+                loading="lazy"
+                alt="Protection page: quiet mode, block all except, cut Internet and schedules, game mode, temporary rules and blocked countries."
+              />
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURE GRID -->
+      <section class="section section-alt" aria-labelledby="more-title">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">And also</p>
+            <h2 id="more-title">A complete privacy toolbox</h2>
+          </header>
+          <div class="cards">
+            <article class="card">
+              <h3>A quiet first week</h3>
+              <p>
+                Learning mode shows no alert for seven days: everything without a rule goes through
+                and is noted. Then a summary proposes one rule per app, to accept or refuse in one click.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Simple or expert</h3>
+              <p>
+                The simple view keeps five pages: live connections, apps, protection, blocked and
+                settings. The expert view shows everything. Filtering is the same in both.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Alerts that explain</h3>
+              <p>
+                Each alert says what the program is, why it probably connects and what happens if
+                you block it. It is worked out on your Mac, with no online service.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Coming from LuLu or Little Snitch</h3>
+              <p>
+                Import your LuLu rules or a Little Snitch rules file. A summary shows what is taken
+                over and what has no equivalent before anything is added.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Data saver</h3>
+              <p>
+                On a phone hotspot or a limited network, DarkSlayer Gate counts what each app uses,
+                blocks the apps you chose and warns you at your cap.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Anomalies</h3>
+              <p>
+                Traffic spikes, large uploads, new countries, activity in the middle of the night,
+                bursts of blocks: you are warned, with adjustable thresholds and quiet hours.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Suspicious apps</h3>
+              <p>
+                A score combines signature, domain reputation, regular “beacon-like” connections
+                and recent startup items. Above a threshold, the app can be blocked automatically.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Download protection</h3>
+              <p>
+                Every file landing in Downloads is checked with the YARA-X engine and Apple’s
+                XProtect rules, kept up to date by macOS (version and date shown). If something is
+                detected, it goes to a quarantine you can restore from.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Visible encryption</h3>
+              <p>
+                A padlock shows TLS 1.3, TLS 1.2 or plain HTTP, and a shield flags exchanges
+                protected by post-quantum cryptography, over TCP and, as an option, over HTTP/3 (QUIC).
+              </p>
+            </article>
+            <article class="card">
+              <h3>Post-Quantum</h3>
+              <p>
+                A dedicated page sorts your encrypted connections into post-quantum ready and still
+                vulnerable, with the key exchange and cipher used by each server.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Encrypted DNS</h3>
+              <p>
+                As an option, your DNS queries leave the Mac encrypted (DNS over HTTPS), with the
+                DNS log and blocking still working. Cloudflare’s anti-malware service by default.
+              </p>
+            </article>
+            <article class="card">
+              <h3>DNS log</h3>
+              <p>
+                The domain names each app asks for, with their reputation, to understand what is
+                going on even before the connection.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Encrypted export</h3>
+              <p>
+                Back up rules and settings to a password-protected file (AES-GCM) and restore them
+                on another Mac.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Keyboard shortcuts</h3>
+              <p>
+                Block everything, quiet mode, cut the Internet or block the frontmost app, without opening
+                the window.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Dark or light</h3>
+              <p>
+                Black and orange theme, or white and orange. Interface in American English or
+                French, with a first-launch guide.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Built-in help</h3>
+              <p>
+                A full help in English and French, inside the app and offline, with search and
+                screenshots. The ? button opens the page you are on.
+              </p>
+            </article>
+            <article class="card">
+              <h3>What’s new</h3>
+              <p>
+                Apps and domains seen for the first time on your Mac. Click a row to see where it
+                comes from, its reputation and what to do.
+              </p>
+            </article>
+          </div>
+
+          <div class="strips">
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/telechargements.jpg"
+                width="850"
+                height="134"
+                loading="lazy"
+                alt="Download scanning setting: YARA-X engine active with macOS XProtect rules."
+              />
+              <figcaption>Download scanning with YARA-X and XProtect rules.</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/quarantaine.jpg"
+                width="850"
+                height="76"
+                loading="lazy"
+                alt="EICAR test file detected as dangerous and moved to quarantine."
+              />
+              <figcaption>An antivirus test file (EICAR) detected and quarantined.</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/chiffrement.jpg"
+                width="850"
+                height="108"
+                loading="lazy"
+                alt="Encryption statistics: connections using post-quantum TLS 1.3, TLS 1.3, TLS 1.2 and plain HTTP."
+              />
+              <figcaption>Share of encrypted connections, including post-quantum TLS 1.3.</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/http3.jpg"
+                width="689"
+                height="170"
+                loading="lazy"
+                alt="An HTTP/3 connection protected by post-quantum key exchange, shown in the inspector."
+              />
+              <figcaption>HTTP/3 with post-quantum key exchange, in the inspector.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI SECURITY -->
+      <section id="ai" class="section">
+        <div class="wrap ia">
+          <div>
+            <p class="eyebrow">New</p>
+            <h2>AI security: keep an eye on your assistants and agents</h2>
+            <p class="lead">
+              AI assistants and agents that act on your Mac connect to many services.
+              DarkSlayer Gate helps you see what they are doing.
+            </p>
+          </div>
+          <ul class="ia-list">
+            <li>
+              <h3>Inventory and score</h3>
+              <p>Finds AI apps, agents, local models and MCP servers, and sums it all up in an AI security score out of 100.</p>
+            </li>
+            <li>
+              <h3>Hidden AI</h3>
+              <p>Spots apps that talk to AI services without being assistants or browsers, across a catalog of more than 60 services.</p>
+            </li>
+            <li>
+              <h3>Confinement</h3>
+              <p>A confined agent, and the tools it launches (curl, git, npm…), can only reach its AI services, code repositories and package registries.</p>
+            </li>
+            <li>
+              <h3>Leash and send budget</h3>
+              <p>An agent on a leash needs your approval for every new destination. A daily send budget can block it until midnight.</p>
+            </li>
+            <li>
+              <h3>Exposed API keys</h3>
+              <p>Finds API keys left in plain text in configuration files, without ever storing or sending them.</p>
+            </li>
+            <li>
+              <h3>Risky MCP servers</h3>
+              <p>Flags MCP servers that are new, changed, undeclared or risky: unpinned package, unencrypted link, downloaded script.</p>
+            </li>
+            <li>
+              <h3>Telemetry</h3>
+              <p>Shows which usage-measurement and crash-report services each agent contacts, and blocks them in one click.</p>
+            </li>
+            <li>
+              <h3>Ready-made agent profiles</h3>
+              <p>One click sets an agent to Observe, Supervised or Confined: daily upload budget, block at the budget, allowed sites only, telemetry blocked.</p>
+            </li>
+            <li>
+              <h3>Pause AI</h3>
+              <p>Blocks every online AI service for all apps, for 15 minutes, an hour or until you resume. A monthly AI report sums it all up.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="wrap strips">
+          <figure>
+            <img
+              class="zoomable"
+              src="/img/captures/securite-ia.jpg"
+              width="760"
+              height="363"
+              loading="lazy"
+              alt="AI security page: a score of 73 out of 100, an API key in plain text and two risky MCP servers to handle, and the AI services contacted by each app."
+            />
+            <figcaption>The AI security page: score, points to handle and AI services contacted (test data).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- THEMES -->
+      <section class="section section-alt" aria-labelledby="themes-title">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Interface</p>
+            <h2 id="themes-title">Built for macOS, in dark and light</h2>
+          </header>
+          <div class="duo">
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/connexions-clair.jpg"
+                width="689"
+                height="626"
+                loading="lazy"
+                alt="Live connections in the white and orange light theme."
+              />
+              <figcaption>Light theme</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="zoomable"
+                src="/img/captures/carte-clair.jpg"
+                width="689"
+                height="626"
+                loading="lazy"
+                alt="World map of contacted servers, with links to the United States and Europe."
+              />
+              <figcaption>World map of contacted servers</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACY -->
+      <section id="privacy" class="section">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Privacy</p>
+            <h2>A privacy tool must never become a snitch</h2>
+          </header>
+          <div class="privacy">
+            <div class="privacy-col yes">
+              <h3>What DarkSlayer Gate does</h3>
+              <ul>
+                <li>Analyzes your connections on your Mac, and nowhere else.</li>
+                <li>Geolocates IP addresses with a built-in, offline database.</li>
+                <li>Downloads the blocklists you turn on, just like a browser downloads a page.</li>
+                <li>If you turn on encrypted DNS, sends your DNS queries, encrypted, to the service you choose.</li>
+                <li>Saves its reports and exports in your folders, under your control.</li>
+              </ul>
+            </div>
+            <div class="privacy-col no">
+              <h3>What it does not do</h3>
+              <ul>
+                <li>It does not send your connection history to a server.</li>
+                <li>It asks for no account and no email address.</li>
+                <li>It does not read the content of your encrypted exchanges.</li>
+                <li>
+                  It queries no online service without your consent: the MalwareBazaar hash
+                  lookup is an option that is off by default.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">
+            <strong>Let’s be honest:</strong> no software protects against everything.
+            DarkSlayer Gate complements the protections built into macOS (Gatekeeper, XProtect,
+            the incoming firewall), it does not replace them. Nor does it replace your updates or
+            your caution with dubious attachments and links.
+          </p>
+        </div>
+      </section>
+
+      <!-- AVAILABILITY -->
+      <section id="availability" class="section section-alt">
+        <div class="wrap availability">
+          <img src="/img/logo.jpg" width="600" height="453" loading="lazy" alt="DarkSlayer Gate logo: a horned demon in front of a burning brick wall, with two crossed swords." />
+          <div>
+            <p class="eyebrow">Availability</p>
+            <h2>In active development</h2>
+            <p>
+              DarkSlayer Gate works and is tested every day, but it is
+              <strong>not distributed yet</strong>. A network extension must be signed and
+              notarized by Apple to install normally on a Mac: that is the next step before a
+              public release.
+            </p>
+            <p>
+              We would rather wait than ask you to turn off your Mac’s protections to install it.
+            </p>
+            <dl class="specs">
+              <div><dt>System</dt><dd>macOS 14 Sonoma or later</dd></div>
+              <div><dt>Languages</dt><dd>English (US), French</dd></div>
+              <div><dt>Technology</dt><dd>SwiftUI and Apple’s Network Extension</dd></div>
+              <div><dt>Status</dt><dd>Preview, not signed yet</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section">
+        <div class="wrap narrow">
+          <header class="section-head">
+            <p class="eyebrow">Frequently asked questions</p>
+            <h2>FAQ</h2>
+          </header>
+          <details>
+            <summary>Isn’t the macOS firewall enough?</summary>
+            <p>
+              The built-in macOS firewall mainly controls <em>incoming</em> connections.
+              DarkSlayer Gate focuses on <em>outgoing</em> connections: what your apps send to the
+              Internet, and to whom.
+            </p>
+          </details>
+          <details>
+            <summary>Will it slow down my connection?</summary>
+            <p>
+              Filtering relies on Apple’s network extension and decisions are made on your Mac,
+              without going through a remote server. Inspecting the first bytes (encryption
+              version) is an option you can turn off.
+            </p>
+          </details>
+          <details>
+            <summary>Will I be flooded with alerts?</summary>
+            <p>
+              No. Signed Apple system services are recognized, an unanswered alert blocks the
+              connection this time and stays as a reminder (one alert even if the app retries), and
+              quiet mode or game mode silence interruptions whenever you want.
+            </p>
+          </details>
+          <details>
+            <summary>Is it an antivirus?</summary>
+            <p>
+              No. Download scanning adds a check with YARA-X and Apple’s XProtect rules, but
+              DarkSlayer Gate is first and foremost a firewall and a visibility tool.
+            </p>
+          </details>
+          <details>
+            <summary>Can I block an entire country?</summary>
+            <p>
+              Yes. Location comes from a built-in IP address database. It is not perfect: a server
+              can be misplaced (content delivery networks, VPNs), which is why you can still allow
+              a specific domain while its country is blocked.
+            </p>
+          </details>
+          <details>
+            <summary>Can it encrypt my DNS?</summary>
+            <p>
+              Yes, as an option: DarkSlayer Gate reads your DNS queries on the Mac, then sends them
+              encrypted (DNS over HTTPS). The default service is Cloudflare’s anti-malware resolver.
+              Quad9 is offered too, but it has refused queries from France since November 24, 2026.
+              You choose what happens if the service stops answering: wait, or fall back to the
+              network’s DNS so the Internet keeps working.
+            </p>
+          </details>
+          <details>
+            <summary>When can I install it?</summary>
+            <p>
+              As soon as a version signed and notarized by Apple is ready. No date has been set
+              yet.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="brand">
+          <img src="/img/favicon-64.png" alt="" width="28" height="28" />
+          <span>DarkSlayer <strong>Gate</strong></span>
+        </div>
+        <p>
+          IP geolocation:
+          <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a> (CC BY 4.0).
+          Blocklists: HaGeZi, FireHOL. Scanning: YARA-X.
+        </p>
+        <p>
+          Mac, macOS, XProtect and Gatekeeper are trademarks of Apple Inc. DarkSlayer Gate is
+          not affiliated with or endorsed by Apple.
+        </p>
+        <p class="copy">© <span id="annee">2026</span> DarkSlayer Gate</p>
+      </div>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Enlarged screenshot">
+      <button type="button" class="lightbox-close" aria-label="Close">×</button>
+      <img alt="" />
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

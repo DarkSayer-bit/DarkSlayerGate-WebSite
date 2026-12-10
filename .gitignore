@@ -1,8 +1,7 @@
-# Le projet Xcode est versionné (généré par XcodeGen ou scripts/generate-xcodeproj.py)
-Vigie.xcodeproj/xcuserdata/
-Vigie.xcodeproj/project.xcworkspace/xcuserdata/
-build/
-DerivedData/
-*.xcuserstate
-xcuserdata/
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+dist/
 .DS_Store
